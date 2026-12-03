@@ -1,23 +1,6 @@
-"""Public names for the pinned tools, each available on linux and macOS, x86_64 and arm64.
+"""Public names for the tools, each available on linux and macOS, x86_64 and arm64."""
 
-A tool that cannot meet that with pins alone belongs in the source module (source/).
-"""
-
-TOOLS = [
-    "actionlint",
-    "buildifier",
-    "buildozer",
-    "cwebp",
-    "gh",
-    "hugo",
-    "jq",
-    "multitool",
-    "pixi",
-    "shellcheck",
-    "shfmt",
-    "yq",
-    "zizmor",
-]
+load(":tools.bzl", "CONDA_TOOLS", "TOOLS")
 
 [
     alias(
@@ -26,17 +9,6 @@ TOOLS = [
         visibility = ["//visibility:public"],
     )
     for tool in TOOLS
-]
-
-# Tools with shared libraries or data files, from conda-forge (see conda/).
-CONDA_TOOLS = [
-    "ffmpeg",
-    "ffprobe",
-    "resvg",
-    "rsvg-convert",
-    "socat",
-    "tesseract",
-    "tmux",
 ]
 
 [

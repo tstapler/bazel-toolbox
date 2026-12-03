@@ -1,9 +1,9 @@
 {
-  "ffmpeg": {"environment": "ffmpeg", "binary": "bin/ffmpeg"},
-  "ffprobe": {"environment": "ffmpeg", "binary": "bin/ffprobe"},
-  "resvg": {"environment": "resvg", "binary": "bin/resvg"},
-  "rsvg-convert": {"environment": "librsvg", "binary": "bin/rsvg-convert"},
-  "socat": {"environment": "socat", "binary": "bin/socat"},
+  "ffmpeg": {"environment": "ffmpeg", "binary": "bin/ffmpeg", "env": {"SSL_CERT_FILE": "ssl/cacert.pem"}, "fontconfig": true},
+  "ffprobe": {"environment": "ffmpeg", "binary": "bin/ffprobe", "env": {"SSL_CERT_FILE": "ssl/cacert.pem"}, "fontconfig": true},
+  "resvg": {"environment": "resvg", "binary": "bin/resvg", "font_files": true},
+  "rsvg-convert": {"environment": "librsvg", "binary": "bin/rsvg-convert", "fontconfig": true},
+  "socat": {"environment": "socat", "binary": "bin/socat", "env": {"SSL_CERT_FILE": "ssl/cacert.pem"}},
   "tesseract": {"environment": "tesseract", "binary": "bin/tesseract", "env": {"TESSDATA_PREFIX": "share/tessdata"}},
-  "tmux": {"environment": "tmux", "binary": "bin/tmux", "env": {"TERMINFO_DIRS": "share/terminfo"}}
+  "tmux": {"environment": "tmux", "binary": "bin/tmux", "env": {"TERMINFO_DIRS": "share/terminfo:/etc/terminfo:/lib/terminfo:/usr/share/terminfo"}}
 }

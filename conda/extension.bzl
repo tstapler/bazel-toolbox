@@ -13,16 +13,60 @@ _PLATFORMS = {
 _LAUNCHER = """#!/usr/bin/env bash
 # --- begin runfiles.bash initialization v3 ---
 set -uo pipefail; set +e; f=bazel_tools/tools/bash/runfiles/runfiles.bash
-source "${{RUNFILES_DIR:-/dev/null}}/$f" 2>/dev/null || \\
-  source "$(grep -sm1 "^$f " "${{RUNFILES_MANIFEST_FILE:-/dev/null}}" | cut -f2- -d' ')" 2>/dev/null || \\
+source "${RUNFILES_DIR:-/dev/null}/$f" 2>/dev/null || \\
+  source "$(grep -sm1 "^$f " "${RUNFILES_MANIFEST_FILE:-/dev/null}" | cut -f2- -d' ')" 2>/dev/null || \\
   source "$0.runfiles/$f" 2>/dev/null || \\
-  {{ echo>&2 "ERROR: cannot find $f"; exit 1; }}; f=; set -e
+  { echo>&2 "ERROR: cannot find $f"; exit 1; }; f=; set -e
 # --- end runfiles.bash initialization v3 ---
-bin="$(rlocation "{repo}/prefix/{binary}")"
-prefix="${{bin%/{binary}}}"
-{exports}
-exec "$bin" "$@"
+bin="$(rlocation "@REPO@/prefix/@BINARY@")"
+# Absolute, because some tools change directory (tmux panes) after reading these paths.
+case "$bin" in /*) ;; *) bin="$PWD/$bin" ;; esac
+prefix="${bin%/@BINARY@}"
+# macOS packages can keep the library paths of their build machine; find those by name here.
+if [[ "$OSTYPE" == darwin* ]]; then
+  export DYLD_FALLBACK_LIBRARY_PATH="$prefix/lib${DYLD_FALLBACK_LIBRARY_PATH:+:$DYLD_FALLBACK_LIBRARY_PATH}"
+fi
+args=()
+@SETUP@
+exec "$bin" ${args[@]+"${args[@]}"} "$@"
 """
+
+_FONTCONFIG_SETUP = """export FONTCONFIG_FILE="${TOOLBOX_FONTCONFIG_FILE:-$prefix/toolbox-fonts.conf}"
+export PANGOCAIRO_BACKEND=fontconfig
+cache="${XDG_CACHE_HOME:-${HOME:-/nonexistent}/.cache}"
+[[ -w "$cache" ]] || export XDG_CACHE_HOME="${TMPDIR:-/tmp}/bazel-toolbox-cache-$(id -u)"
+"""
+
+# resvg skips symlinked files when scanning a directory, and runfiles are symlinks.
+_FONT_FILES_SETUP = """args+=(--skip-system-fonts --font-family Ubuntu --sans-serif-family Ubuntu --serif-family Ubuntu --monospace-family "DejaVu Sans Mono")
+for font in "$prefix"/fonts/*.ttf; do args+=(--use-font-file "$font"); done"""
+
+# Only the packaged fonts, so rendering does not depend on what the host has installed.
+_FONTS_CONF = """<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+<fontconfig>
+  <dir prefix="relative">fonts</dir>
+  <cachedir prefix="xdg">fontconfig</cachedir>
+  <alias><family>sans-serif</family><prefer><family>Ubuntu</family></prefer></alias>
+  <alias><family>serif</family><prefer><family>Ubuntu</family></prefer></alias>
+  <alias><family>monospace</family><prefer><family>DejaVu Sans Mono</family></prefer></alias>
+</fontconfig>
+"""
+
+def _export(var, value):
+    # Relative entries are inside the environment. TOOLBOX_<VAR> overrides; a host <VAR> does not.
+    parts = [p if p.startswith("/") else "$prefix/" + p for p in value.split(":")]
+    return 'export %s="${TOOLBOX_%s:-%s}"' % (var, var, ":".join(parts))
+
+def _launcher(repo, spec):
+    setup = [_export(var, value) for var, value in spec.get("env", {}).items()]
+    if spec.get("fontconfig"):
+        setup.append(_FONTCONFIG_SETUP)
+    if spec.get("font_files"):
+        setup.append(_FONT_FILES_SETUP)
+    return (_LAUNCHER.replace("@REPO@", repo)
+        .replace("@BINARY@", spec["binary"])
+        .replace("@SETUP@", "\n".join(setup)))
 
 def _package_repo_impl(rctx):
     for i, package in enumerate(rctx.attr.packages):
@@ -32,15 +76,18 @@ def _package_repo_impl(rctx):
             staging = "staging%d" % i
             rctx.download_and_extract(url, output = staging, sha256 = sha256, type = "zip")
             parts = {e.basename.split("-")[0]: e for e in rctx.path(staging).readdir()}
-            rctx.extract(parts["info"], output = staging)
+
+            # info/ is kept: it holds the package's licence texts.
+            rctx.extract(parts["info"], output = "packages/%d" % i)
 
             # Metapackages ship an empty payload, which Bazel refuses to extract.
-            if json.decode(rctx.read(staging + "/info/paths.json"))["paths"]:
+            if json.decode(rctx.read("packages/%d/info/paths.json" % i))["paths"]:
                 rctx.extract(parts["pkg"], output = "prefix")
             rctx.delete(staging)
         else:
             rctx.download_and_extract(url, output = "prefix", sha256 = sha256)
 
+    rctx.file("prefix/toolbox-fonts.conf", _FONTS_CONF)
     build = [
         'load("@rules_shell//shell:sh_binary.bzl", "sh_binary")',
         "",
@@ -49,13 +96,15 @@ def _package_repo_impl(rctx):
         '    srcs = glob(["prefix/**"], exclude = ["prefix/man/**", "prefix/share/doc/**", "prefix/share/man/**"]),',
         '    visibility = ["//visibility:public"],',
         ")",
+        "",
+        "filegroup(",
+        '    name = "licenses",',
+        '    srcs = glob(["packages/*/info/licenses/**"], allow_empty = True),',
+        '    visibility = ["//visibility:public"],',
+        ")",
     ]
     for name, spec in json.decode(rctx.attr.tools).items():
-        exports = "\n".join([
-            'export {var}="${{{var}:-$prefix/{path}}}"'.format(var = var, path = path)
-            for var, path in spec.get("env", {}).items()
-        ])
-        rctx.file(name + ".sh", _LAUNCHER.format(repo = rctx.name, binary = spec["binary"], exports = exports), executable = True)
+        rctx.file(name + ".sh", _launcher(rctx.name, spec), executable = True)
         build += [
             "",
             "sh_binary(",
@@ -75,6 +124,14 @@ _package_repo = repository_rule(
         "tools": attr.string(mandatory = True),
     },
 )
+
+def _checked(package, platform):
+    url, sha256 = package["url"], package["sha256"]
+    if len(sha256) != 64 or sha256.strip("0123456789abcdef"):
+        fail("conda.lock.json: %s has no valid sha256" % url)
+    if not [d for d in (platform, "noarch") if url.startswith("https://conda.anaconda.org/conda-forge/%s/" % d)]:
+        fail("conda.lock.json: %s is not a conda-forge %s package" % (url, platform))
+    return "%s#%s" % (url, sha256)
 
 def _hub_repo_impl(rctx):
     build = []
@@ -110,7 +167,7 @@ def _conda_impl(mctx):
                 fail("conda environment %s has no lock for %s" % (environment, platform))
             _package_repo(
                 name = "conda_%s_%s" % (environment, platform),
-                packages = ["%s#%s" % (p["url"], p["sha256"]) for p in platforms[platform]],
+                packages = [_checked(p, platform) for p in platforms[platform]],
                 tools = json.encode(mine),
             )
     _hub_repo(name = "conda_tools", tools = {n: t["environment"] for n, t in tools.items()})

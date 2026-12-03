@@ -202,11 +202,11 @@
   "moduleExtensions": {
     "@@bazel_toolbox+//conda:extension.bzl%conda": {
       "general": {
-        "bzlTransitiveDigest": "MUabjfqj8XBpdqKQ04ScV1nxYoQGHHISVqQbt+FxCKY=",
+        "bzlTransitiveDigest": "EkbMrOMzWNVTYatt+1YhRMBAveoQT4x3Bs2vbUZZ2JI=",
         "usagesDigest": "ifyh+vBParcizHCmYiGvU0ynWTg4i4tV3c+YsphEEvE=",
         "recordedInputs": [
-          "FILE:@@bazel_toolbox+//conda/conda.lock.json 936d2daf9eab80c9ac757416ccfa3f286bf43dc85806049bcea4f9d3d8f3d953",
-          "FILE:@@bazel_toolbox+//conda/tools.json 577adc84908f2d460548bc1ba15e708b46c61e91bb52b07215c781664cc94720"
+          "FILE:@@bazel_toolbox+//conda/conda.lock.json 2447a0b28992b0ba18eb091987cdbd2b2b391be49ddeffd4ed594cc07afee85f",
+          "FILE:@@bazel_toolbox+//conda/tools.json 0ef1f707ef490b5e5b9f02ba27c0e9fc2d3739e42ec5b9180eb339394a87b719"
         ],
         "generatedRepoSpecs": {
           "conda_ffmpeg_linux-64": {
@@ -353,7 +353,7 @@
                 "https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda#54eea8469786bc2291cc40bca5f46438d3e062a399e8f53f013b6a9f50e98333",
                 "https://conda.anaconda.org/conda-forge/noarch/wayland-protocols-1.50-hd8ed1ab_0.conda#9061869103bf527526ccecfb217f0b9b553104fd6aee0fb91cafcd6ef6a5ff8f"
               ],
-              "tools": "{\"ffmpeg\":{\"binary\":\"bin/ffmpeg\",\"environment\":\"ffmpeg\"},\"ffprobe\":{\"binary\":\"bin/ffprobe\",\"environment\":\"ffmpeg\"}}"
+              "tools": "{\"ffmpeg\":{\"binary\":\"bin/ffmpeg\",\"env\":{\"SSL_CERT_FILE\":\"ssl/cacert.pem\"},\"environment\":\"ffmpeg\",\"fontconfig\":true},\"ffprobe\":{\"binary\":\"bin/ffprobe\",\"env\":{\"SSL_CERT_FILE\":\"ssl/cacert.pem\"},\"environment\":\"ffmpeg\",\"fontconfig\":true}}"
             }
           },
           "conda_ffmpeg_linux-aarch64": {
@@ -490,7 +490,7 @@
                 "https://conda.anaconda.org/conda-forge/noarch/fonts-conda-ecosystem-1-0.tar.bz2#a997f2f1921bb9c9d76e6fa2f6b408b7fa549edd349a77639c9fe7a23ea93e61",
                 "https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda#54eea8469786bc2291cc40bca5f46438d3e062a399e8f53f013b6a9f50e98333"
               ],
-              "tools": "{\"ffmpeg\":{\"binary\":\"bin/ffmpeg\",\"environment\":\"ffmpeg\"},\"ffprobe\":{\"binary\":\"bin/ffprobe\",\"environment\":\"ffmpeg\"}}"
+              "tools": "{\"ffmpeg\":{\"binary\":\"bin/ffmpeg\",\"env\":{\"SSL_CERT_FILE\":\"ssl/cacert.pem\"},\"environment\":\"ffmpeg\",\"fontconfig\":true},\"ffprobe\":{\"binary\":\"bin/ffprobe\",\"env\":{\"SSL_CERT_FILE\":\"ssl/cacert.pem\"},\"environment\":\"ffmpeg\",\"fontconfig\":true}}"
             }
           },
           "conda_ffmpeg_osx-64": {
@@ -572,7 +572,7 @@
                 "https://conda.anaconda.org/conda-forge/osx-64/x265-3.5-h78a8136_4.conda#dc7965e235aa3f70393aac9d2e3ccfc64116eeebf26075810288284eb15dd7d1",
                 "https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda#d56bf285212f994bd5a5dada92a97a417b4f8c5effdf0e4039c54ad6d57b6b06"
               ],
-              "tools": "{\"ffmpeg\":{\"binary\":\"bin/ffmpeg\",\"environment\":\"ffmpeg\"},\"ffprobe\":{\"binary\":\"bin/ffprobe\",\"environment\":\"ffmpeg\"}}"
+              "tools": "{\"ffmpeg\":{\"binary\":\"bin/ffmpeg\",\"env\":{\"SSL_CERT_FILE\":\"ssl/cacert.pem\"},\"environment\":\"ffmpeg\",\"fontconfig\":true},\"ffprobe\":{\"binary\":\"bin/ffprobe\",\"env\":{\"SSL_CERT_FILE\":\"ssl/cacert.pem\"},\"environment\":\"ffmpeg\",\"fontconfig\":true}}"
             }
           },
           "conda_ffmpeg_osx-arm64": {
@@ -672,7 +672,7 @@
                 "https://conda.anaconda.org/conda-forge/osx-arm64/x265-3.5-h55d2f36_4.conda#78850cd685004b1c5e41c2dd0a4fd1c9e3dd150279da8d99925832983ba82688",
                 "https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda#b16003e36dbfc224fc06e0e789e70a8d17e97872d5b0f2dae9092d3a5394a875"
               ],
-              "tools": "{\"ffmpeg\":{\"binary\":\"bin/ffmpeg\",\"environment\":\"ffmpeg\"},\"ffprobe\":{\"binary\":\"bin/ffprobe\",\"environment\":\"ffmpeg\"}}"
+              "tools": "{\"ffmpeg\":{\"binary\":\"bin/ffmpeg\",\"env\":{\"SSL_CERT_FILE\":\"ssl/cacert.pem\"},\"environment\":\"ffmpeg\",\"fontconfig\":true},\"ffprobe\":{\"binary\":\"bin/ffprobe\",\"env\":{\"SSL_CERT_FILE\":\"ssl/cacert.pem\"},\"environment\":\"ffmpeg\",\"fontconfig\":true}}"
             }
           },
           "conda_librsvg_linux-64": {
@@ -732,7 +732,7 @@
                 "https://conda.anaconda.org/conda-forge/noarch/fonts-conda-ecosystem-1-0.tar.bz2#a997f2f1921bb9c9d76e6fa2f6b408b7fa549edd349a77639c9fe7a23ea93e61",
                 "https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda#54eea8469786bc2291cc40bca5f46438d3e062a399e8f53f013b6a9f50e98333"
               ],
-              "tools": "{\"rsvg-convert\":{\"binary\":\"bin/rsvg-convert\",\"environment\":\"librsvg\"}}"
+              "tools": "{\"rsvg-convert\":{\"binary\":\"bin/rsvg-convert\",\"environment\":\"librsvg\",\"fontconfig\":true}}"
             }
           },
           "conda_librsvg_linux-aarch64": {
@@ -792,7 +792,7 @@
                 "https://conda.anaconda.org/conda-forge/noarch/fonts-conda-ecosystem-1-0.tar.bz2#a997f2f1921bb9c9d76e6fa2f6b408b7fa549edd349a77639c9fe7a23ea93e61",
                 "https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda#54eea8469786bc2291cc40bca5f46438d3e062a399e8f53f013b6a9f50e98333"
               ],
-              "tools": "{\"rsvg-convert\":{\"binary\":\"bin/rsvg-convert\",\"environment\":\"librsvg\"}}"
+              "tools": "{\"rsvg-convert\":{\"binary\":\"bin/rsvg-convert\",\"environment\":\"librsvg\",\"fontconfig\":true}}"
             }
           },
           "conda_librsvg_osx-64": {
@@ -840,7 +840,7 @@
                 "https://conda.anaconda.org/conda-forge/osx-64/pixman-0.46.4-h2fb4741_3.conda#261a3af8cb2d08d206b6661abcd44ea234afd72cea52fe78ad5262cf26e86065",
                 "https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda#d56bf285212f994bd5a5dada92a97a417b4f8c5effdf0e4039c54ad6d57b6b06"
               ],
-              "tools": "{\"rsvg-convert\":{\"binary\":\"bin/rsvg-convert\",\"environment\":\"librsvg\"}}"
+              "tools": "{\"rsvg-convert\":{\"binary\":\"bin/rsvg-convert\",\"environment\":\"librsvg\",\"fontconfig\":true}}"
             }
           },
           "conda_librsvg_osx-arm64": {
@@ -888,7 +888,7 @@
                 "https://conda.anaconda.org/conda-forge/osx-arm64/pixman-0.46.4-h784d473_3.conda#4779cd57231ce2e96fac643fcbdd4a6f51a57986264545445574e9c4acf526d3",
                 "https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda#b16003e36dbfc224fc06e0e789e70a8d17e97872d5b0f2dae9092d3a5394a875"
               ],
-              "tools": "{\"rsvg-convert\":{\"binary\":\"bin/rsvg-convert\",\"environment\":\"librsvg\"}}"
+              "tools": "{\"rsvg-convert\":{\"binary\":\"bin/rsvg-convert\",\"environment\":\"librsvg\",\"fontconfig\":true}}"
             }
           },
           "conda_resvg_linux-64": {
@@ -898,9 +898,14 @@
                 "https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda#1dd3fffd892081df9726d7eb7e0dea6198962ba775bd88842135a4ddb4deb3c9",
                 "https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_7.conda#e031634c3a928f9594eba868bc46ef5230d6571a364a0c63215b06c4563bfcea",
                 "https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_7.conda#92a0bb350c7be6a4eedcb4e111c60aefd176018e6b1c009a6e025dbe9bbcd758",
-                "https://conda.anaconda.org/conda-forge/linux-64/resvg-0.50.0-h8569b68_0.conda#ff3e55cebc3aecb1437c0d67b12e958b768455d5746db1d3b1e86331078aba60"
+                "https://conda.anaconda.org/conda-forge/linux-64/resvg-0.50.0-h8569b68_0.conda#ff3e55cebc3aecb1437c0d67b12e958b768455d5746db1d3b1e86331078aba60",
+                "https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2#58d7f40d2940dd0a8aa28651239adbf5613254df0f75789919c4e6762054403b",
+                "https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2#c52a29fdac682c20d252facc50f01e7c2e7ceac52aa9817aaf0bb83f7559ec5c",
+                "https://conda.anaconda.org/conda-forge/noarch/font-ttf-source-code-pro-2.038-h77eed37_0.tar.bz2#00925c8c055a2275614b4d983e1df637245e19058d79fc7dd1a93b8d9fb4b139",
+                "https://conda.anaconda.org/conda-forge/noarch/font-ttf-ubuntu-0.83-h77eed37_4.conda#a7384ac883b1acf492fd1aef27431f0f1a647bbb8b5709a1bfab11b0a765f5e5",
+                "https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda#54eea8469786bc2291cc40bca5f46438d3e062a399e8f53f013b6a9f50e98333"
               ],
-              "tools": "{\"resvg\":{\"binary\":\"bin/resvg\",\"environment\":\"resvg\"}}"
+              "tools": "{\"resvg\":{\"binary\":\"bin/resvg\",\"environment\":\"resvg\",\"font_files\":true}}"
             }
           },
           "conda_resvg_linux-aarch64": {
@@ -910,27 +915,42 @@
                 "https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda#a2527b1d81792a0ccd2c05850960df119c2b6d8f5fdec97f2db7d25dc23b1068",
                 "https://conda.anaconda.org/conda-forge/linux-aarch64/libgcc-16.2.0-h205dda4_7.conda#eae7a3449d5a3b5351c5427137c076cc3fc826645c7bfc42dc10772b783826f1",
                 "https://conda.anaconda.org/conda-forge/linux-aarch64/libgomp-16.2.0-h8acb6b2_7.conda#4406fd67c5beeb99b9372f9bf07aa3e40ca141e337eceebac3ff64aa72799494",
-                "https://conda.anaconda.org/conda-forge/linux-aarch64/resvg-0.50.0-h7f76633_0.conda#1cda9287ae9a369bc8f03d80169226865bbc90a7f31f588c793b1ade91c3594f"
+                "https://conda.anaconda.org/conda-forge/linux-aarch64/resvg-0.50.0-h7f76633_0.conda#1cda9287ae9a369bc8f03d80169226865bbc90a7f31f588c793b1ade91c3594f",
+                "https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2#58d7f40d2940dd0a8aa28651239adbf5613254df0f75789919c4e6762054403b",
+                "https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2#c52a29fdac682c20d252facc50f01e7c2e7ceac52aa9817aaf0bb83f7559ec5c",
+                "https://conda.anaconda.org/conda-forge/noarch/font-ttf-source-code-pro-2.038-h77eed37_0.tar.bz2#00925c8c055a2275614b4d983e1df637245e19058d79fc7dd1a93b8d9fb4b139",
+                "https://conda.anaconda.org/conda-forge/noarch/font-ttf-ubuntu-0.83-h77eed37_4.conda#a7384ac883b1acf492fd1aef27431f0f1a647bbb8b5709a1bfab11b0a765f5e5",
+                "https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda#54eea8469786bc2291cc40bca5f46438d3e062a399e8f53f013b6a9f50e98333"
               ],
-              "tools": "{\"resvg\":{\"binary\":\"bin/resvg\",\"environment\":\"resvg\"}}"
+              "tools": "{\"resvg\":{\"binary\":\"bin/resvg\",\"environment\":\"resvg\",\"font_files\":true}}"
             }
           },
           "conda_resvg_osx-64": {
             "repoRuleId": "@@bazel_toolbox+//conda:extension.bzl%_package_repo",
             "attributes": {
               "packages": [
+                "https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2#58d7f40d2940dd0a8aa28651239adbf5613254df0f75789919c4e6762054403b",
+                "https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2#c52a29fdac682c20d252facc50f01e7c2e7ceac52aa9817aaf0bb83f7559ec5c",
+                "https://conda.anaconda.org/conda-forge/noarch/font-ttf-source-code-pro-2.038-h77eed37_0.tar.bz2#00925c8c055a2275614b4d983e1df637245e19058d79fc7dd1a93b8d9fb4b139",
+                "https://conda.anaconda.org/conda-forge/noarch/font-ttf-ubuntu-0.83-h77eed37_4.conda#a7384ac883b1acf492fd1aef27431f0f1a647bbb8b5709a1bfab11b0a765f5e5",
+                "https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda#54eea8469786bc2291cc40bca5f46438d3e062a399e8f53f013b6a9f50e98333",
                 "https://conda.anaconda.org/conda-forge/osx-64/resvg-0.50.0-h228ad79_0.conda#ab711f520eae7dd4ded96e95d5871532ecd2c8a6b717529e51e4c059dfccb9cc"
               ],
-              "tools": "{\"resvg\":{\"binary\":\"bin/resvg\",\"environment\":\"resvg\"}}"
+              "tools": "{\"resvg\":{\"binary\":\"bin/resvg\",\"environment\":\"resvg\",\"font_files\":true}}"
             }
           },
           "conda_resvg_osx-arm64": {
             "repoRuleId": "@@bazel_toolbox+//conda:extension.bzl%_package_repo",
             "attributes": {
               "packages": [
+                "https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2#58d7f40d2940dd0a8aa28651239adbf5613254df0f75789919c4e6762054403b",
+                "https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2#c52a29fdac682c20d252facc50f01e7c2e7ceac52aa9817aaf0bb83f7559ec5c",
+                "https://conda.anaconda.org/conda-forge/noarch/font-ttf-source-code-pro-2.038-h77eed37_0.tar.bz2#00925c8c055a2275614b4d983e1df637245e19058d79fc7dd1a93b8d9fb4b139",
+                "https://conda.anaconda.org/conda-forge/noarch/font-ttf-ubuntu-0.83-h77eed37_4.conda#a7384ac883b1acf492fd1aef27431f0f1a647bbb8b5709a1bfab11b0a765f5e5",
+                "https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda#54eea8469786bc2291cc40bca5f46438d3e062a399e8f53f013b6a9f50e98333",
                 "https://conda.anaconda.org/conda-forge/osx-arm64/resvg-0.50.0-h14c297a_0.conda#80382405685f390e1ba96b7b619f9c1a23bf52a45f7ab90a4ab690fc01b6bbf5"
               ],
-              "tools": "{\"resvg\":{\"binary\":\"bin/resvg\",\"environment\":\"resvg\"}}"
+              "tools": "{\"resvg\":{\"binary\":\"bin/resvg\",\"environment\":\"resvg\",\"font_files\":true}}"
             }
           },
           "conda_socat_linux-64": {
@@ -946,7 +966,7 @@
                 "https://conda.anaconda.org/conda-forge/linux-64/socat-1.8.1.3-h20ad521_0.conda#52e77b43ac25699bd3f581f3f0fa8d769b1d297c80b069ae6004333ce4cf6ea5",
                 "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda#8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1"
               ],
-              "tools": "{\"socat\":{\"binary\":\"bin/socat\",\"environment\":\"socat\"}}"
+              "tools": "{\"socat\":{\"binary\":\"bin/socat\",\"env\":{\"SSL_CERT_FILE\":\"ssl/cacert.pem\"},\"environment\":\"socat\"}}"
             }
           },
           "conda_socat_linux-aarch64": {
@@ -962,7 +982,7 @@
                 "https://conda.anaconda.org/conda-forge/linux-aarch64/socat-1.8.1.3-h2ce5539_0.conda#f61bc3f3bc40b83b88989f20d086c1e675e1b08af9caf85d28a1cd1f64a2019e",
                 "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda#8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1"
               ],
-              "tools": "{\"socat\":{\"binary\":\"bin/socat\",\"environment\":\"socat\"}}"
+              "tools": "{\"socat\":{\"binary\":\"bin/socat\",\"env\":{\"SSL_CERT_FILE\":\"ssl/cacert.pem\"},\"environment\":\"socat\"}}"
             }
           },
           "conda_socat_osx-64": {
@@ -975,7 +995,7 @@
                 "https://conda.anaconda.org/conda-forge/osx-64/readline-8.3-h000c2f7_1.conda#feb9248a062b7a0738e56339d8c9e87bc9adf8e8c76549fb55b0b2456bec3a57",
                 "https://conda.anaconda.org/conda-forge/osx-64/socat-1.8.1.3-h08f7681_0.conda#a1187b000c1eb8f5eccd932d8a4ea65187ef43a219562f2b4c0c419906724c19"
               ],
-              "tools": "{\"socat\":{\"binary\":\"bin/socat\",\"environment\":\"socat\"}}"
+              "tools": "{\"socat\":{\"binary\":\"bin/socat\",\"env\":{\"SSL_CERT_FILE\":\"ssl/cacert.pem\"},\"environment\":\"socat\"}}"
             }
           },
           "conda_socat_osx-arm64": {
@@ -988,7 +1008,7 @@
                 "https://conda.anaconda.org/conda-forge/osx-arm64/readline-8.3-h8b90a29_1.conda#d6782b430e6dce4fe8c7ac118cd988d5a193eb4a7f60741edfaede58016b6110",
                 "https://conda.anaconda.org/conda-forge/osx-arm64/socat-1.8.1.3-h7e0a1d8_0.conda#bbec678384e485a6a6853cf2f35d42d57a8be1225ae81cbfa202aad8b4932aec"
               ],
-              "tools": "{\"socat\":{\"binary\":\"bin/socat\",\"environment\":\"socat\"}}"
+              "tools": "{\"socat\":{\"binary\":\"bin/socat\",\"env\":{\"SSL_CERT_FILE\":\"ssl/cacert.pem\"},\"environment\":\"socat\"}}"
             }
           },
           "conda_tesseract_linux-64": {
@@ -1178,7 +1198,7 @@
                 "https://conda.anaconda.org/conda-forge/linux-64/tmux-3.8_-hcd00331_2.conda#1568bc854a2d3f8a6a1d99ddfc8bd70336ad20eb952389b68b721e49a030ac53",
                 "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda#8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1"
               ],
-              "tools": "{\"tmux\":{\"binary\":\"bin/tmux\",\"env\":{\"TERMINFO_DIRS\":\"share/terminfo\"},\"environment\":\"tmux\"}}"
+              "tools": "{\"tmux\":{\"binary\":\"bin/tmux\",\"env\":{\"TERMINFO_DIRS\":\"share/terminfo:/etc/terminfo:/lib/terminfo:/usr/share/terminfo\"},\"environment\":\"tmux\"}}"
             }
           },
           "conda_tmux_linux-aarch64": {
@@ -1194,7 +1214,7 @@
                 "https://conda.anaconda.org/conda-forge/linux-aarch64/tmux-3.8_-h895c1ed_2.conda#c877a7505f6f23101cfc41ab1b1d215453d95bb69da25d69797852f38a5db9cd",
                 "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda#8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1"
               ],
-              "tools": "{\"tmux\":{\"binary\":\"bin/tmux\",\"env\":{\"TERMINFO_DIRS\":\"share/terminfo\"},\"environment\":\"tmux\"}}"
+              "tools": "{\"tmux\":{\"binary\":\"bin/tmux\",\"env\":{\"TERMINFO_DIRS\":\"share/terminfo:/etc/terminfo:/lib/terminfo:/usr/share/terminfo\"},\"environment\":\"tmux\"}}"
             }
           },
           "conda_tmux_osx-64": {
@@ -1210,7 +1230,7 @@
                 "https://conda.anaconda.org/conda-forge/osx-64/openssl-3.6.5-h332eb6d_0.conda#d992d27aec2f1beac81f792c85b449546c030f06937b5b3ea7cf58431861dde4",
                 "https://conda.anaconda.org/conda-forge/osx-64/tmux-3.8_-hc40d260_2.conda#905901d98020eab7ad5429603798f338fdc45e12dbcdf588387408d42bf54a2c"
               ],
-              "tools": "{\"tmux\":{\"binary\":\"bin/tmux\",\"env\":{\"TERMINFO_DIRS\":\"share/terminfo\"},\"environment\":\"tmux\"}}"
+              "tools": "{\"tmux\":{\"binary\":\"bin/tmux\",\"env\":{\"TERMINFO_DIRS\":\"share/terminfo:/etc/terminfo:/lib/terminfo:/usr/share/terminfo\"},\"environment\":\"tmux\"}}"
             }
           },
           "conda_tmux_osx-arm64": {
@@ -1226,7 +1246,7 @@
                 "https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.5-h55eecbc_0.conda#44fbc526456571a9fb8fa18157f6f269d4d4bd40eef20183a93b9c9296f94497",
                 "https://conda.anaconda.org/conda-forge/osx-arm64/tmux-3.8_-hc4b1208_2.conda#d8c40a9a66271b94065731e5ca56a1e26dab333f57b4442764b69ea78d998548"
               ],
-              "tools": "{\"tmux\":{\"binary\":\"bin/tmux\",\"env\":{\"TERMINFO_DIRS\":\"share/terminfo\"},\"environment\":\"tmux\"}}"
+              "tools": "{\"tmux\":{\"binary\":\"bin/tmux\",\"env\":{\"TERMINFO_DIRS\":\"share/terminfo:/etc/terminfo:/lib/terminfo:/usr/share/terminfo\"},\"environment\":\"tmux\"}}"
             }
           },
           "conda_tools": {

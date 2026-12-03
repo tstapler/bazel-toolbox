@@ -16,8 +16,8 @@ git_override(
 bazel run @bazel_toolbox//tools:jq -- --version
 ```
 
-Every tool works on Linux and macOS, x86_64 and arm64. `tests/platform_coverage_test.sh` fails
-if a lock is missing one.
+Every tool is pinned for Linux and macOS, x86_64 and arm64; a test fails if a pin is missing, and
+CI runs the tools on all four.
 
 | Source | Tools | Pins |
 |---|---|---|
@@ -26,11 +26,18 @@ if a lock is missing one.
 
 Nothing is compiled. Systems older than glibc 2.28 or macOS 13 are not covered by the conda-forge set.
 
-To change a conda-forge tool, edit [`conda/pixi.toml`](conda/pixi.toml) and
-[`conda/tools.json`](conda/tools.json), then run `conda/update.sh`.
+The conda-forge tools use their packaged fonts, CA certificates and data files, not the host's.
+Set `TOOLBOX_<VAR>` (for example `TOOLBOX_SSL_CERT_FILE`) to point one elsewhere. `tesseract`
+cannot read https URLs.
+
+To add a conda-forge tool, edit [`conda/pixi.toml`](conda/pixi.toml),
+[`conda/tools.json`](conda/tools.json) and `CONDA_TOOLS` in [`tools/tools.bzl`](tools/tools.bzl), add
+a test, and run `conda/update.sh`.
 
 `bazel test //...` exercises the tools; `e2e/consumer` checks use from another module.
 
 ## Licence
 
-MIT covers this repository's files. The downloaded or built tools keep their own licences.
+MIT covers this repository's files. The downloaded tools keep their own licences, several of them
+GPL (including ffmpeg, socat and the readline it links); the conda-forge ones ship their licence
+texts in each repository's `licenses` filegroup.

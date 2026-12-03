@@ -11,12 +11,15 @@ libc = { family = "glibc", version = "2.28" }
 macos = "13.0"
 
 [feature.ffmpeg.dependencies]
+fonts-conda-forge = "*"
 ffmpeg = { version = "9.1.*", build = "gpl*" }
 
 [feature.resvg.dependencies]
+fonts-conda-forge = "*"
 resvg = "0.50.*"
 
 [feature.librsvg.dependencies]
+fonts-conda-forge = "*"
 librsvg = "2.62.*"
 
 [feature.socat.dependencies]

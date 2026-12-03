@@ -1,4 +1,14 @@
 load("@rules_shell//shell:sh_test.bzl", "sh_test")
+load("//tools:tools.bzl", "CONDA_TOOLS", "TOOLS")
+
+_MEDIA = [
+    "resvg",
+    "rsvg-convert",
+    "cwebp",
+    "ffmpeg",
+    "ffprobe",
+    "tesseract",
+]
 
 # (tool, expected version substring, flag)
 _VERSIONS = [
@@ -39,7 +49,6 @@ _VERSIONS = [
     for tool, want, flag in _VERSIONS
 ]
 
-# The core module's promise: every pinned tool resolves on all four platforms.
 sh_test(
     name = "platform_coverage_test",
     size = "small",
@@ -48,11 +57,35 @@ sh_test(
         "$(rootpath //tools:jq)",
         "$(rootpath //:multitool.lock.json)",
         "$(rootpath //conda:conda.lock.json)",
+        "$(rootpath //conda:tools.json)",
+        "'%s'" % " ".join(TOOLS),
+        "'%s'" % " ".join(CONDA_TOOLS),
     ],
     data = [
         "//:multitool.lock.json",
         "//conda:conda.lock.json",
+        "//conda:tools.json",
         "//tools:jq",
+    ],
+)
+
+sh_test(
+    name = "lock_in_sync_test",
+    size = "small",
+    srcs = ["lock_in_sync_test.sh"],
+    args = ["$(rootpath %s)" % f for f in [
+        "//tools:yq",
+        "//tools:jq",
+        "//conda:pixi.lock",
+        "//conda:lock.jq",
+        "//conda:conda.lock.json",
+    ]],
+    data = [
+        "//conda:conda.lock.json",
+        "//conda:lock.jq",
+        "//conda:pixi.lock",
+        "//tools:jq",
+        "//tools:yq",
     ],
 )
 
@@ -61,20 +94,8 @@ sh_test(
     name = "media_test",
     size = "medium",
     srcs = ["media_test.sh"],
-    args = ["$(rootpath //tools:%s)" % t for t in [
-        "resvg",
-        "rsvg-convert",
-        "cwebp",
-        "ffmpeg",
-        "ffprobe",
-    ]],
-    data = [
-        "//tools:cwebp",
-        "//tools:ffmpeg",
-        "//tools:ffprobe",
-        "//tools:resvg",
-        "//tools:rsvg-convert",
-    ],
+    args = ["$(rootpath //tools:%s)" % t for t in _MEDIA],
+    data = ["//tools:" + t for t in _MEDIA],
 )
 
 sh_test(
@@ -91,4 +112,27 @@ sh_test(
         "//tools:socat",
         "//tools:tesseract",
     ],
+)
+
+sh_test(
+    name = "tmux_test",
+    size = "small",
+    srcs = ["tmux_test.sh"],
+    args = ["$(rootpath //tools:tmux)"],
+    data = ["//tools:tmux"],
+)
+
+sh_test(
+    name = "tls_test",
+    size = "small",
+    srcs = ["tls_test.sh"],
+    args = [
+        "$(rootpath //tools:socat)",
+        "$(rootpath //tools:ffmpeg)",
+    ],
+    data = [
+        "//tools:ffmpeg",
+        "//tools:socat",
+    ],
+    tags = ["requires-network"],
 )
