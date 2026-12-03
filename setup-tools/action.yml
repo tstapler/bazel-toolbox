@@ -1,0 +1,45 @@
+name: setup-tools
+description: >
+  Puts tools from this repository on PATH for shell steps, ahead of anything the runner already has.
+  Needs bazel or bazelisk on the runner (GitHub-hosted Linux and macOS images include it).
+
+inputs:
+  tools:
+    description: Space-separated tool names, as under //tools (for example "ffmpeg ffprobe jq").
+    required: true
+  cache-save:
+    description: "'true' saves the download cache. Default: only on the default branch."
+    default: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+
+runs:
+  using: composite
+  steps:
+    - name: Key the download cache on the locks
+      id: key
+      shell: bash
+      run: |
+        sum=$(cat "$GITHUB_ACTION_PATH/../multitool.lock.json" "$GITHUB_ACTION_PATH/../conda/conda.lock.json" | { sha256sum 2>/dev/null || shasum -a 256; } | cut -c1-16)
+        tools=$(printf '%s' "$TOOLS" | { sha256sum 2>/dev/null || shasum -a 256; } | cut -c1-8)
+        echo "key=bazel-toolbox-$RUNNER_OS-$RUNNER_ARCH-$sum-$tools" >> "$GITHUB_OUTPUT"
+        echo "prefix=bazel-toolbox-$RUNNER_OS-$RUNNER_ARCH-$sum-" >> "$GITHUB_OUTPUT"
+      env:
+        TOOLS: ${{ inputs.tools }}
+
+    - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+      id: restore
+      with:
+        path: ~/.cache/bazel-toolbox-repo
+        key: ${{ steps.key.outputs.key }}
+        restore-keys: ${{ steps.key.outputs.prefix }}
+
+    - name: Install tools
+      shell: bash
+      run: '"$GITHUB_ACTION_PATH/install.sh" "$RUNNER_TEMP/bazel-toolbox/bin" $TOOLS'
+      env:
+        TOOLS: ${{ inputs.tools }}
+
+    - uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+      if: inputs.cache-save == 'true' && steps.restore.outputs.cache-hit != 'true'
+      with:
+        path: ~/.cache/bazel-toolbox-repo
+        key: ${{ steps.key.outputs.key }}

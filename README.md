@@ -16,6 +16,15 @@ git_override(
 bazel run @bazel_toolbox//tools:jq -- --version
 ```
 
+In a GitHub workflow that runs plain shell scripts, put tools on `PATH` instead (no change to the
+repository's Bazel setup):
+
+```yaml
+- uses: tstapler/bazel-toolbox/setup-tools@<full sha>
+  with:
+    tools: ffmpeg ffprobe jq
+```
+
 Every tool is pinned for Linux and macOS, x86_64 and arm64; a test fails if a pin is missing, and
 CI runs the tools on all four.
 
