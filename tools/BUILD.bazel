@@ -1,17 +1,18 @@
-"""Public names for the pinned tools. Consumers depend on these, never on @toolbox directly."""
+"""Public names for the pinned tools, each available on linux and macOS, x86_64 and arm64.
+
+A tool that cannot meet that with pins alone belongs in the source module (source/).
+"""
 
 TOOLS = [
     "actionlint",
     "buildifier",
     "buildozer",
     "cwebp",
-    "ffmpeg",
-    "ffprobe",
     "gh",
     "hugo",
     "jq",
     "multitool",
-    "resvg",
+    "pixi",
     "shellcheck",
     "shfmt",
     "yq",
@@ -25,4 +26,24 @@ TOOLS = [
         visibility = ["//visibility:public"],
     )
     for tool in TOOLS
+]
+
+# Tools with shared libraries or data files, from conda-forge (see conda/).
+CONDA_TOOLS = [
+    "ffmpeg",
+    "ffprobe",
+    "resvg",
+    "rsvg-convert",
+    "socat",
+    "tesseract",
+    "tmux",
+]
+
+[
+    alias(
+        name = tool,
+        actual = "@conda_tools//:" + tool,
+        visibility = ["//visibility:public"],
+    )
+    for tool in CONDA_TOOLS
 ]

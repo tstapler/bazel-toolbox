@@ -1,0 +1,37 @@
+# One environment per tool, so using a tool downloads only its own dependencies.
+# After editing, run conda/update.sh and commit pixi.lock and conda.lock.json.
+[workspace]
+name = "bazel-toolbox"
+channels = ["conda-forge"]
+platforms = ["linux-64", "linux-aarch64", "osx-64", "osx-arm64"]
+
+# The oldest systems the binaries must run on.
+[system-requirements]
+libc = { family = "glibc", version = "2.28" }
+macos = "13.0"
+
+[feature.ffmpeg.dependencies]
+ffmpeg = { version = "9.1.*", build = "gpl*" }
+
+[feature.resvg.dependencies]
+resvg = "0.50.*"
+
+[feature.librsvg.dependencies]
+librsvg = "2.62.*"
+
+[feature.socat.dependencies]
+socat = "1.8.*"
+
+[feature.tesseract.dependencies]
+tesseract = "5.5.*"
+
+[feature.tmux.dependencies]
+tmux = "3.*"
+
+[environments]
+ffmpeg = { features = ["ffmpeg"], no-default-feature = true }
+librsvg = { features = ["librsvg"], no-default-feature = true }
+resvg = { features = ["resvg"], no-default-feature = true }
+socat = { features = ["socat"], no-default-feature = true }
+tesseract = { features = ["tesseract"], no-default-feature = true }
+tmux = { features = ["tmux"], no-default-feature = true }

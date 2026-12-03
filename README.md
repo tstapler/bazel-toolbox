@@ -16,15 +16,20 @@ git_override(
 bazel run @bazel_toolbox//tools:jq -- --version
 ```
 
-| Tools | linux x86_64 | linux arm64 | macOS |
-|---|---|---|---|
-| actionlint, buildifier, buildozer, cwebp, gh, jq, multitool, shellcheck, shfmt, yq, zizmor | yes | yes | yes |
-| resvg | yes | no | yes |
-| hugo (extended) | yes | yes | no |
-| ffmpeg, ffprobe (GPL build) | yes | yes | no |
+Every tool works on Linux and macOS, x86_64 and arm64. `tests/platform_coverage_test.sh` fails
+if a lock is missing one.
 
-Versions and checksums: [`multitool.lock.json`](multitool.lock.json).
-`bazel test //...` checks every tool runs; `e2e/consumer` checks use from another module.
+| Source | Tools | Pins |
+|---|---|---|
+| Publisher's static binary | actionlint, buildifier, buildozer, cwebp, gh, hugo (universal `.pkg` on macOS), jq, multitool, pixi, shellcheck, shfmt, yq, zizmor | [`multitool.lock.json`](multitool.lock.json) |
+| [conda-forge](https://conda-forge.org) packages | ffmpeg and ffprobe (GPL build), resvg, rsvg-convert, socat, tesseract, tmux | [`conda/conda.lock.json`](conda/conda.lock.json) |
+
+Nothing is compiled. Systems older than glibc 2.28 or macOS 13 are not covered by the conda-forge set.
+
+To change a conda-forge tool, edit [`conda/pixi.toml`](conda/pixi.toml) and
+[`conda/tools.json`](conda/tools.json), then run `conda/update.sh`.
+
+`bazel test //...` exercises the tools; `e2e/consumer` checks use from another module.
 
 ## Licence
 

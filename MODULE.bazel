@@ -17,3 +17,7 @@ use_repo(multitool, "multitool", "toolbox")
 
 # rules_multitool registers only its default hub; a named hub needs this.
 register_toolchains("@toolbox//toolchains:all")
+
+# conda-forge environments, locked in conda/conda.lock.json; only the ones you build are downloaded.
+conda = use_extension("//conda:extension.bzl", "conda")
+use_repo(conda, "conda_tools")
