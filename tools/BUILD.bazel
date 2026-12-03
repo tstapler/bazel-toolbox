@@ -1,0 +1,28 @@
+"""Public names for the pinned tools. Consumers depend on these, never on @toolbox directly."""
+
+TOOLS = [
+    "actionlint",
+    "buildifier",
+    "buildozer",
+    "cwebp",
+    "ffmpeg",
+    "ffprobe",
+    "gh",
+    "hugo",
+    "jq",
+    "multitool",
+    "resvg",
+    "shellcheck",
+    "shfmt",
+    "yq",
+    "zizmor",
+]
+
+[
+    alias(
+        name = tool,
+        actual = "@toolbox//tools/" + tool,
+        visibility = ["//visibility:public"],
+    )
+    for tool in TOOLS
+]

@@ -1,0 +1,7 @@
+# A tool used as a build action input from another module.
+genrule(
+    name = "answer",
+    outs = ["answer.txt"],
+    cmd = "$(execpath @bazel_toolbox//tools:jq) -n '6*7' > $@",
+    tools = ["@bazel_toolbox//tools:jq"],
+)

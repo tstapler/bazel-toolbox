@@ -1,0 +1,19 @@
+module(
+    name = "bazel_toolbox",
+    version = "0.1.0",
+)
+
+bazel_dep(name = "rules_multitool", version = "1.11.1")
+bazel_dep(name = "rules_shell", version = "0.8.0")
+bazel_dep(name = "platforms", version = "1.1.0")
+
+multitool = use_extension("@rules_multitool//multitool:extension.bzl", "multitool")
+multitool.hub(
+    hub_name = "toolbox",
+    lockfile = "//:multitool.lock.json",
+)
+# "multitool" is rules_multitool's default hub; mod tidy requires importing it.
+use_repo(multitool, "multitool", "toolbox")
+
+# rules_multitool registers only its default hub; a named hub needs this.
+register_toolchains("@toolbox//toolchains:all")

@@ -1,0 +1,7 @@
+module(name = "toolbox_consumer")
+
+bazel_dep(name = "bazel_toolbox", version = "0.1.0")
+local_path_override(
+    module_name = "bazel_toolbox",
+    path = "../..",
+)

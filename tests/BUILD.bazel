@@ -1,0 +1,64 @@
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+LINUX = ["@platforms//os:linux"]
+
+# (tool, expected version substring, flag, target_compatible_with)
+_VERSIONS = [
+    ("actionlint", "1.7.12", "--version", []),
+    ("buildifier", "10.2.0", "--version", []),
+    ("buildozer", "10.2.0", "--version", []),
+    ("cwebp", "1.6.0", "-version", []),
+    ("ffmpeg", "n8.1.3", "-version", LINUX),
+    ("ffprobe", "n8.1.3", "-version", LINUX),
+    ("gh", "2.106.0", "--version", []),
+    ("jq", "jq-1.8.2", "--version", []),
+    ("multitool", "lockfile", "--help", []),
+    ("shellcheck", "0.12.0", "--version", []),
+    ("shfmt", "v3.15.0", "--version", []),
+    ("yq", "v4.54.3", "--version", []),
+    ("zizmor", "1.33.1", "--version", []),
+    # No upstream macOS hugo archive, and no linux/arm64 resvg.
+    ("hugo", "0.171.0", "version", LINUX),
+    ("resvg", "0.50.0", "--version", select({
+        "@platforms//cpu:arm64": ["@platforms//os:macos"],
+        "//conditions:default": [],
+    })),
+]
+
+[
+    sh_test(
+        name = tool + "_version_test",
+        size = "small",
+        srcs = ["version_test.sh"],
+        args = [
+            "$(rootpath //tools:%s)" % tool,
+            want,
+            flag,
+        ],
+        data = ["//tools:" + tool],
+        target_compatible_with = compatible,
+    )
+    for tool, want, flag, compatible in _VERSIONS
+]
+
+sh_test(
+    name = "media_test",
+    size = "small",
+    srcs = ["media_test.sh"],
+    args = ["$(rootpath //tools:%s)" % t for t in [
+        "resvg",
+        "cwebp",
+        "ffmpeg",
+        "ffprobe",
+    ]],
+    data = [
+        "//tools:cwebp",
+        "//tools:ffmpeg",
+        "//tools:ffprobe",
+        "//tools:resvg",
+    ],
+    target_compatible_with = select({
+        "@platforms//cpu:x86_64": LINUX,
+        "//conditions:default": ["@platforms//:incompatible"],
+    }),
+)
