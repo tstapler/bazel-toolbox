@@ -5,16 +5,43 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]
+        runner:
+          - ubuntu-24.04 # linux x86_64
+          - ubuntu-24.04-arm # linux arm64
+          - macos-15 # macOS arm64
+          - macos-15-intel # macOS x86_64
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: tstapler/gha-actions/setup-bazel@48cd9d83b80e53909bbf592ef89525a3175d6515
+        with:
+          persist-credentials: false
+      - uses: tstapler/gha-actions/setup-bazel@48cd9d83b80e53909bbf592ef89525a3175d6515 # main
+        if: matrix.runner != 'macos-15-intel'
+        with:
+          cache-key: ${{ matrix.runner }}
+          disk-cache: 'true'
+          cache-save: ${{ github.ref == 'refs/heads/main' }}
+      # setup-bazel above has no macOS x86_64 build, so install the same bazelisk by checksum.
+      - name: Install bazelisk (macOS x86_64)
+        if: matrix.runner == 'macos-15-intel'
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -sSfLo "$RUNNER_TEMP/bin/bazel" https://github.com/bazelbuild/bazelisk/releases/download/v1.30.0/bazelisk-darwin-amd64
+          echo "a0e6468b0c6b812f782d8cbfb05824121f6980c0bd70aaa1774fb8272bb7b2ad  $RUNNER_TEMP/bin/bazel" | shasum -a 256 -c -
+          chmod +x "$RUNNER_TEMP/bin/bazel"
+          echo "$RUNNER_TEMP/bin" >>"$GITHUB_PATH"
       - run: bazel test //... --test_output=errors
+      - name: conda/pixi.lock matches conda/pixi.toml
+        if: matrix.runner == 'ubuntu-24.04'
+        run: bazel run //tools:pixi -- lock --check --manifest-path "$PWD/conda/pixi.toml"
       - run: bazel build //...
         working-directory: e2e/consumer

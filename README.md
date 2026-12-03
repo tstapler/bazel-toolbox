@@ -16,16 +16,28 @@ git_override(
 bazel run @bazel_toolbox//tools:jq -- --version
 ```
 
-| Tools | linux x86_64 | linux arm64 | macOS |
-|---|---|---|---|
-| actionlint, buildifier, buildozer, cwebp, gh, jq, multitool, shellcheck, shfmt, yq, zizmor | yes | yes | yes |
-| resvg | yes | no | yes |
-| hugo (extended) | yes | yes | no |
-| ffmpeg, ffprobe (GPL build) | yes | yes | no |
+Every tool is pinned for Linux and macOS, x86_64 and arm64; a test fails if a pin is missing, and
+CI runs the tools on all four.
 
-Versions and checksums: [`multitool.lock.json`](multitool.lock.json).
-`bazel test //...` checks every tool runs; `e2e/consumer` checks use from another module.
+| Source | Tools | Pins |
+|---|---|---|
+| Publisher's static binary | actionlint, buildifier, buildozer, cwebp, gh, hugo (universal `.pkg` on macOS), jq, multitool, pixi, shellcheck, shfmt, yq, zizmor | [`multitool.lock.json`](multitool.lock.json) |
+| [conda-forge](https://conda-forge.org) packages | ffmpeg and ffprobe (GPL build), resvg, rsvg-convert, socat, tesseract, tmux | [`conda/conda.lock.json`](conda/conda.lock.json) |
+
+Nothing is compiled. Systems older than glibc 2.28 or macOS 13 are not covered by the conda-forge set.
+
+The conda-forge tools use their packaged fonts, CA certificates and data files, not the host's.
+Set `TOOLBOX_<VAR>` (for example `TOOLBOX_SSL_CERT_FILE`) to point one elsewhere. `tesseract`
+cannot read https URLs.
+
+To add a conda-forge tool, edit [`conda/pixi.toml`](conda/pixi.toml),
+[`conda/tools.json`](conda/tools.json) and `CONDA_TOOLS` in [`tools/tools.bzl`](tools/tools.bzl), add
+a test, and run `conda/update.sh`.
+
+`bazel test //...` exercises the tools; `e2e/consumer` checks use from another module.
 
 ## Licence
 
-MIT covers this repository's files. The downloaded or built tools keep their own licences.
+MIT covers this repository's files. The downloaded tools keep their own licences, several of them
+GPL (including ffmpeg, socat and the readline it links); the conda-forge licence texts are at
+`//tools:<environment>_licenses` (for example `librsvg_licenses` for `rsvg-convert`).

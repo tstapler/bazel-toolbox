@@ -1,22 +1,6 @@
-"""Public names for the pinned tools. Consumers depend on these, never on @toolbox directly."""
+"""Public names for the tools, each available on linux and macOS, x86_64 and arm64."""
 
-TOOLS = [
-    "actionlint",
-    "buildifier",
-    "buildozer",
-    "cwebp",
-    "ffmpeg",
-    "ffprobe",
-    "gh",
-    "hugo",
-    "jq",
-    "multitool",
-    "resvg",
-    "shellcheck",
-    "shfmt",
-    "yq",
-    "zizmor",
-]
+load(":tools.bzl", "CONDA_ENVIRONMENTS", "CONDA_TOOLS", "TOOLS")
 
 [
     alias(
@@ -25,4 +9,23 @@ TOOLS = [
         visibility = ["//visibility:public"],
     )
     for tool in TOOLS
+]
+
+[
+    alias(
+        name = tool,
+        actual = "@conda_tools//:" + tool,
+        visibility = ["//visibility:public"],
+    )
+    for tool in CONDA_TOOLS
+]
+
+# The licence texts shipped inside each conda-forge environment, for anyone who redistributes it.
+[
+    alias(
+        name = environment + "_licenses",
+        actual = "@conda_tools//:%s_licenses" % environment,
+        visibility = ["//visibility:public"],
+    )
+    for environment in CONDA_ENVIRONMENTS
 ]
