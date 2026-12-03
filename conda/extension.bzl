@@ -11,14 +11,17 @@ _PLATFORMS = {
 }
 
 _LAUNCHER = """#!/usr/bin/env bash
-# --- begin runfiles.bash initialization v3 ---
-set -uo pipefail; set +e; f=bazel_tools/tools/bash/runfiles/runfiles.bash
-source "${RUNFILES_DIR:-/dev/null}/$f" 2>/dev/null || \\
-  source "$(grep -sm1 "^$f " "${RUNFILES_MANIFEST_FILE:-/dev/null}" | cut -f2- -d' ')" 2>/dev/null || \\
-  source "$0.runfiles/$f" 2>/dev/null || \\
-  { echo>&2 "ERROR: cannot find $f"; exit 1; }; f=; set -e
-# --- end runfiles.bash initialization v3 ---
-bin="$(rlocation "@REPO@/prefix/@BINARY@")"
+set -euo pipefail
+# Look only for our own file, and export nothing: a tool started from here (socat EXEC, a tmux
+# pane) may be another toolbox tool with different runfiles. This launcher's own tree comes first.
+bin=""
+for root in "$0.runfiles" "${RUNFILES_DIR:-}" "${0%%.runfiles/*}.runfiles"; do
+  if [[ -n "$root" && -x "$root/@REPO@/prefix/@BINARY@" ]]; then
+    bin="$root/@REPO@/prefix/@BINARY@"
+    break
+  fi
+done
+[[ -n "$bin" ]] || { echo "bazel-toolbox: cannot find @BINARY@ in the runfiles of $0" >&2; exit 1; }
 # Absolute, because some tools change directory (tmux panes) after reading these paths.
 case "$bin" in /*) ;; *) bin="$PWD/$bin" ;; esac
 prefix="${bin%/@BINARY@}"
@@ -34,11 +37,31 @@ exec "$bin" ${args[@]+"${args[@]}"} "$@"
 _FONTCONFIG_SETUP = """export FONTCONFIG_FILE="${TOOLBOX_FONTCONFIG_FILE:-$prefix/toolbox-fonts.conf}"
 export PANGOCAIRO_BACKEND=fontconfig
 cache="${XDG_CACHE_HOME:-${HOME:-/nonexistent}/.cache}"
-[[ -w "$cache" ]] || export XDG_CACHE_HOME="${TMPDIR:-/tmp}/bazel-toolbox-cache-$(id -u)"
+if [[ ! -w "$cache" ]]; then
+  # The name is predictable and /tmp is shared, so use it only if it is really ours.
+  cache="${TMPDIR:-/tmp}/bazel-toolbox-cache-$(id -u)"
+  (umask 077 && mkdir "$cache") 2>/dev/null || true
+  [[ -d "$cache" && -O "$cache" && ! -L "$cache" ]] || cache="$(mktemp -d)"
+  export XDG_CACHE_HOME="$cache"
+fi
 """
 
 # resvg skips symlinked files when scanning a directory, and runfiles are symlinks.
-_FONT_FILES_SETUP = """args+=(--skip-system-fonts --font-family Ubuntu --sans-serif-family Ubuntu --serif-family Ubuntu --monospace-family "DejaVu Sans Mono")
+_FONT_FILES_SETUP = """args+=(--skip-system-fonts)
+# resvg rejects a repeated flag, so add a default family only where the caller gave none.
+default_font() {
+  local flag="$1" value="$2" arg
+  shift 2
+  for arg in "$@"; do
+    case "$arg" in "$flag" | "$flag"=*) return 0 ;; esac
+  done
+  args+=("$flag" "$value")
+}
+default_font --font-family Ubuntu "$@"
+default_font --sans-serif-family Ubuntu "$@"
+default_font --serif-family Ubuntu "$@"
+default_font --monospace-family "DejaVu Sans Mono" "$@"
+for arg in "$@"; do [[ "$arg" == --skip-system-fonts ]] && args=("${args[@]:1}"); done
 for font in "$prefix"/fonts/*.ttf; do args+=(--use-font-file "$font"); done"""
 
 # Only the packaged fonts, so rendering does not depend on what the host has installed.
@@ -87,6 +110,10 @@ def _package_repo_impl(rctx):
         else:
             rctx.download_and_extract(url, output = "prefix", sha256 = sha256)
 
+            # These carry info/ beside the payload; move it so packages do not overwrite each other's.
+            if rctx.path("prefix/info").exists:
+                rctx.rename("prefix/info", "packages/%d/info" % i)
+
     rctx.file("prefix/toolbox-fonts.conf", _FONTS_CONF)
     build = [
         'load("@rules_shell//shell:sh_binary.bzl", "sh_binary")',
@@ -112,7 +139,6 @@ def _package_repo_impl(rctx):
             '    srcs = ["%s.sh"],' % name,
             '    data = [":prefix"],',
             '    visibility = ["//visibility:public"],',
-            '    deps = ["@rules_shell//shell/runfiles"],',
             ")",
         ]
     rctx.file("BUILD.bazel", "\n".join(build) + "\n")
@@ -147,6 +173,13 @@ def _hub_repo_impl(rctx):
         build += ["alias(", '    name = "%s",' % name, "    actual = select({"]
         build += [
             '        ":{p}": "@conda_{e}_{p}//:{n}",'.format(p = platform, e = environment, n = name)
+            for platform in _PLATFORMS
+        ]
+        build += ["    }),", '    visibility = ["//visibility:public"],', ")", ""]
+    for environment in {e: None for e in rctx.attr.tools.values()}:
+        build += ["alias(", '    name = "%s_licenses",' % environment, "    actual = select({"]
+        build += [
+            '        ":{p}": "@conda_{e}_{p}//:licenses",'.format(p = platform, e = environment)
             for platform in _PLATFORMS
         ]
         build += ["    }),", '    visibility = ["//visibility:public"],', ")", ""]

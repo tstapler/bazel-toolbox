@@ -9,10 +9,13 @@ cat >in.svg <<'SVG'
 <text x="30" y="82" font-family="sans-serif" font-size="56" fill="black">HELLO TOOLBOX</text></svg>
 SVG
 "$resvg" in.svg a.png
+# The caller's own font flags must still work next to the launcher's defaults.
+"$resvg" --skip-system-fonts --font-family "DejaVu Sans Mono" --sans-serif-family=Ubuntu \
+  --serif-family Ubuntu --monospace-family Ubuntu in.svg flags.png
 "$rsvg" in.svg -o b.png
 "$ffmpeg" -v error -f lavfi -i color=white:s=640x120 -frames:v 1 \
   -vf "drawtext=text='HELLO TOOLBOX':font=sans-serif:fontsize=56:x=30:y=30" c.png
-for image in a.png b.png c.png; do
+for image in a.png b.png c.png flags.png; do
   text="$("$tesseract" "$image" stdout 2>err.log)" || { cat err.log; exit 1; }
   grep -F "HELLO TOOLBOX" <<<"$text" || { echo "$image: OCR read '$text'"; exit 1; }
 done

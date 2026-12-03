@@ -134,5 +134,6 @@ sh_test(
         "//tools:ffmpeg",
         "//tools:socat",
     ],
+    flaky = True,  # talks to github.com
     tags = ["requires-network"],
 )

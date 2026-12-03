@@ -19,3 +19,20 @@ load(":tools.bzl", "CONDA_TOOLS", "TOOLS")
     )
     for tool in CONDA_TOOLS
 ]
+
+# The licence texts shipped inside each conda-forge environment, for anyone who redistributes it.
+[
+    alias(
+        name = environment + "_licenses",
+        actual = "@conda_tools//:%s_licenses" % environment,
+        visibility = ["//visibility:public"],
+    )
+    for environment in [
+        "ffmpeg",
+        "librsvg",
+        "resvg",
+        "socat",
+        "tesseract",
+        "tmux",
+    ]
+]

@@ -40,5 +40,8 @@ jobs:
           chmod +x "$RUNNER_TEMP/bin/bazel"
           echo "$RUNNER_TEMP/bin" >>"$GITHUB_PATH"
       - run: bazel test //... --test_output=errors
+      - name: conda/pixi.lock matches conda/pixi.toml
+        if: matrix.runner == 'ubuntu-24.04'
+        run: bazel run //tools:pixi -- lock --check --manifest-path "$PWD/conda/pixi.toml"
       - run: bazel build //...
         working-directory: e2e/consumer

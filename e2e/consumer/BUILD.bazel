@@ -13,3 +13,41 @@ genrule(
     cmd = "$(execpath @bazel_toolbox//tools:ffmpeg) -v error -f lavfi -i color=red:s=64x48:d=1 -c:v libx264 $@",
     tools = ["@bazel_toolbox//tools:ffmpeg"],
 )
+
+# A genrule runs a tool by relative path with no RUNFILES_DIR, unlike a test. Rendering text and
+# reading it back fails if the launcher hands fontconfig or tesseract a relative or missing path.
+genrule(
+    name = "text",
+    outs = ["text.txt"],
+    cmd = """
+      echo '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="120"><rect width="640" height="120" fill="white"/><text x="30" y="82" font-family="sans-serif" font-size="56">HELLO TOOLBOX</text></svg>' > $(@D)/in.svg
+      $(execpath @bazel_toolbox//tools:rsvg-convert) $(@D)/in.svg -o $(@D)/out.png 2> $(@D)/err.log || { cat $(@D)/err.log; exit 1; }
+      # On a host with fonts the text still renders without our config, so check the complaint too.
+      if grep 'Fontconfig error' $(@D)/err.log; then exit 1; fi
+      $(execpath @bazel_toolbox//tools:tesseract) $(@D)/out.png stdout > $@
+      grep -F 'HELLO TOOLBOX' $@
+    """,
+    tools = [
+        "@bazel_toolbox//tools:rsvg-convert",
+        "@bazel_toolbox//tools:tesseract",
+    ],
+)
+
+# One toolbox tool starting another, which has its own runfiles.
+genrule(
+    name = "nested",
+    outs = ["nested.txt"],
+    cmd = """
+      $(execpath @bazel_toolbox//tools:socat) -u "EXEC:$(execpath @bazel_toolbox//tools:tmux) -V" - > $@
+      grep -F 'tmux 3.8' $@
+    """,
+    tools = [
+        "@bazel_toolbox//tools:socat",
+        "@bazel_toolbox//tools:tmux",
+    ],
+)
+
+filegroup(
+    name = "licenses",
+    srcs = ["@bazel_toolbox//tools:socat_licenses"],
+)
