@@ -17,7 +17,7 @@ bazel run @bazel_toolbox//tools:jq -- --version
 ```
 
 In a GitHub workflow that runs plain shell scripts, put tools on `PATH` instead (no change to the
-repository's Bazel setup):
+repository's Bazel setup; it ignores your bazelrc files, proxy and mirror settings included):
 
 ```yaml
 - uses: tstapler/bazel-toolbox/setup-tools@<full sha>

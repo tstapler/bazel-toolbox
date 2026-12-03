@@ -63,7 +63,7 @@ jobs:
           persist-credentials: false
       - name: A caller's bazelrc that would break the build if it were read
         shell: bash
-        run: echo 'build --remote_cache=grpc://127.0.0.1:1' >> "$HOME/.bazelrc"
+        run: echo 'common --not_a_real_flag' >> "$HOME/.bazelrc"
       - uses: ./setup-tools
         with:
           tools: ffmpeg ffprobe jq rsvg-convert
