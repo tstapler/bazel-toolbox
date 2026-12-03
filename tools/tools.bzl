@@ -27,3 +27,13 @@ CONDA_TOOLS = [
     "tesseract",
     "tmux",
 ]
+
+# Their environments (conda/pixi.toml); each has a //tools:<environment>_licenses target.
+CONDA_ENVIRONMENTS = [
+    "ffmpeg",
+    "librsvg",
+    "resvg",
+    "socat",
+    "tesseract",
+    "tmux",
+]

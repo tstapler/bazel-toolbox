@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Every exposed tool must be pinned, by sha256, for linux and macOS on both x86_64 and arm64.
-# Usage: platform_coverage_test.sh jq multitool.lock.json conda.lock.json tools.json "<tools>" "<conda tools>"
+# Usage: platform_coverage_test.sh jq multitool.lock.json conda.lock.json tools.json "<tools>" "<conda tools>" "<conda environments>"
 set -euo pipefail
 jq="$1"
 problems="$("$jq" -r --arg names "$5" '
@@ -20,4 +20,6 @@ problems+="$("$jq" -r --arg names "$6" --slurpfile tools "$4" '
             or (.url | test("^https://conda\\.anaconda\\.org/conda-forge/(\($p)|noarch)/") | not))
           | "\($tool): bad pin \(.url)")
     end' "$3")"
+problems+="$("$jq" -r --arg listed "$7" '
+  (keys - ($listed | split(" ")))[] | "conda environment \(.): missing from CONDA_ENVIRONMENTS"' "$3")"
 [[ -z "$problems" ]] || { echo "$problems"; exit 1; }

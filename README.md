@@ -39,5 +39,5 @@ a test, and run `conda/update.sh`.
 ## Licence
 
 MIT covers this repository's files. The downloaded tools keep their own licences, several of them
-GPL (including ffmpeg, socat and the readline it links); the conda-forge ones ship their licence
-texts in each repository's `licenses` filegroup.
+GPL (including ffmpeg, socat and the readline it links); the conda-forge licence texts are at
+`//tools:<environment>_licenses` (for example `librsvg_licenses` for `rsvg-convert`).

@@ -1,6 +1,6 @@
 """Public names for the tools, each available on linux and macOS, x86_64 and arm64."""
 
-load(":tools.bzl", "CONDA_TOOLS", "TOOLS")
+load(":tools.bzl", "CONDA_ENVIRONMENTS", "CONDA_TOOLS", "TOOLS")
 
 [
     alias(
@@ -27,12 +27,5 @@ load(":tools.bzl", "CONDA_TOOLS", "TOOLS")
         actual = "@conda_tools//:%s_licenses" % environment,
         visibility = ["//visibility:public"],
     )
-    for environment in [
-        "ffmpeg",
-        "librsvg",
-        "resvg",
-        "socat",
-        "tesseract",
-        "tmux",
-    ]
+    for environment in CONDA_ENVIRONMENTS
 ]

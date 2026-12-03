@@ -41,7 +41,7 @@ if [[ ! -w "$cache" ]]; then
   # The name is predictable and /tmp is shared, so use it only if it is really ours.
   cache="${TMPDIR:-/tmp}/bazel-toolbox-cache-$(id -u)"
   (umask 077 && mkdir "$cache") 2>/dev/null || true
-  [[ -d "$cache" && -O "$cache" && ! -L "$cache" ]] || cache="$(mktemp -d)"
+  [[ -d "$cache" && -O "$cache" && ! -L "$cache" ]] || cache="$(mktemp -d)" || cache=/nonexistent
   export XDG_CACHE_HOME="$cache"
 fi
 """
@@ -107,6 +107,10 @@ def _package_repo_impl(rctx):
             if json.decode(rctx.read("packages/%d/info/paths.json" % i))["paths"]:
                 rctx.extract(parts["pkg"], output = "prefix")
             rctx.delete(staging)
+
+            # Some payloads ship an info/ of their own, licences included.
+            if rctx.path("prefix/info").exists:
+                rctx.rename("prefix/info", "packages/%d/payload-info" % i)
         else:
             rctx.download_and_extract(url, output = "prefix", sha256 = sha256)
 
@@ -126,7 +130,7 @@ def _package_repo_impl(rctx):
         "",
         "filegroup(",
         '    name = "licenses",',
-        '    srcs = glob(["packages/*/info/licenses/**"], allow_empty = True),',
+        '    srcs = glob(["packages/*/info/licenses/**", "packages/*/payload-info/licenses/**"], allow_empty = True),',
         '    visibility = ["//visibility:public"],',
         ")",
     ]

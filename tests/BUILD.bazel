@@ -1,5 +1,5 @@
 load("@rules_shell//shell:sh_test.bzl", "sh_test")
-load("//tools:tools.bzl", "CONDA_TOOLS", "TOOLS")
+load("//tools:tools.bzl", "CONDA_ENVIRONMENTS", "CONDA_TOOLS", "TOOLS")
 
 _MEDIA = [
     "resvg",
@@ -60,6 +60,7 @@ sh_test(
         "$(rootpath //conda:tools.json)",
         "'%s'" % " ".join(TOOLS),
         "'%s'" % " ".join(CONDA_TOOLS),
+        "'%s'" % " ".join(CONDA_ENVIRONMENTS),
     ],
     data = [
         "//:multitool.lock.json",

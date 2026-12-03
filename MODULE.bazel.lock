@@ -202,7 +202,7 @@
   "moduleExtensions": {
     "//conda:extension.bzl%conda": {
       "general": {
-        "bzlTransitiveDigest": "AZvrG+b7KfGFqnUTMJ3Qa46z2rk/RqR48J3s/Po71go=",
+        "bzlTransitiveDigest": "blIybRqUBH1gf3Pk186v/oZw8SruVnevGfoCRyxjNTY=",
         "usagesDigest": "QtkCnR5DdXBaYUvaLVKI1zFcJwA1/G8pZMuAUpKZ3ck=",
         "recordedInputs": [
           "FILE:@@//conda/conda.lock.json 2447a0b28992b0ba18eb091987cdbd2b2b391be49ddeffd4ed594cc07afee85f",
