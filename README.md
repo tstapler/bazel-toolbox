@@ -25,3 +25,7 @@ bazel run @bazel_toolbox//tools:jq -- --version
 
 Versions and checksums: [`multitool.lock.json`](multitool.lock.json).
 `bazel test //...` checks every tool runs; `e2e/consumer` checks use from another module.
+
+## Licence
+
+MIT covers this repository's files. The downloaded or built tools keep their own licences.
