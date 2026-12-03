@@ -35,6 +35,9 @@ CI runs the tools on all four.
 
 Nothing is compiled. Systems older than glibc 2.28 or macOS 13 are not covered by the conda-forge set.
 
+Known limit: conda-forge's x86 `libvpx` has no SIMD, so VP8/VP9 encoding with this `ffmpeg` is about
+four times slower than a distribution's. H.264 and the other tools were not measured.
+
 The conda-forge tools use their packaged fonts, CA certificates and data files, not the host's.
 Set `TOOLBOX_<VAR>` (for example `TOOLBOX_SSL_CERT_FILE`) to point one elsewhere. `tesseract`
 cannot read https URLs.
