@@ -1,27 +1,36 @@
 name: setup-tools
 description: >
   Puts tools from this repository on PATH for shell steps, ahead of anything the runner already has.
-  Needs bazel or bazelisk on the runner (GitHub-hosted Linux and macOS images include it).
+  Needs bazel or bazelisk on the runner (the standard GitHub-hosted Ubuntu and macOS images
+  have it).
 
 inputs:
   tools:
     description: Space-separated tool names, as under //tools (for example "ffmpeg ffprobe jq").
     required: true
   cache-save:
-    description: "'true' saves the download cache. Default: only on the default branch."
-    default: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    description: >
+      'true' saves the download cache. Default: only for push, schedule and manual runs of the
+      default branch.
+    # Other events with the default branch's ref (pull_request_target, workflow_run) may have run
+    # untrusted code first.
+    default: ${{ contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
 
 runs:
   using: composite
   steps:
-    - name: Key the download cache on the locks
+    - name: Key the download cache
       id: key
       shell: bash
       run: |
-        sum=$(cat "$GITHUB_ACTION_PATH/../multitool.lock.json" "$GITHUB_ACTION_PATH/../conda/conda.lock.json" | { sha256sum 2>/dev/null || shasum -a 256; } | cut -c1-16)
-        tools=$(printf '%s' "$TOOLS" | { sha256sum 2>/dev/null || shasum -a 256; } | cut -c1-8)
-        echo "key=bazel-toolbox-$RUNNER_OS-$RUNNER_ARCH-$sum-$tools" >> "$GITHUB_OUTPUT"
-        echo "prefix=bazel-toolbox-$RUNNER_OS-$RUNNER_ARCH-$sum-" >> "$GITHUB_OUTPUT"
+        sha() { { sha256sum 2>/dev/null || shasum -a 256; } | cut -c1-16; }
+        # Everything that decides what gets downloaded.
+        cd "$GITHUB_ACTION_PATH/.."
+        pins=$(cat .bazelversion MODULE.bazel MODULE.bazel.lock multitool.lock.json conda/conda.lock.json conda/extension.bzl | sha)
+        set -f
+        tools=$(printf '%s\n' $TOOLS | sort -u | sha)
+        echo "key=bazel-toolbox-$RUNNER_OS-$RUNNER_ARCH-$pins-$tools" >> "$GITHUB_OUTPUT"
+        echo "prefix=bazel-toolbox-$RUNNER_OS-$RUNNER_ARCH-$pins-" >> "$GITHUB_OUTPUT"
       env:
         TOOLS: ${{ inputs.tools }}
 
@@ -34,7 +43,8 @@ runs:
 
     - name: Install tools
       shell: bash
-      run: '"$GITHUB_ACTION_PATH/install.sh" "$RUNNER_TEMP/bazel-toolbox/bin" $TOOLS'
+      # set -f: $TOOLS is split into words here and must not glob.
+      run: 'set -f; "$GITHUB_ACTION_PATH/install.sh" "$RUNNER_TEMP/bazel-toolbox/bin" $TOOLS'
       env:
         TOOLS: ${{ inputs.tools }}
 
