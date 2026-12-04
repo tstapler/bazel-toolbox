@@ -1,0 +1,20 @@
+{
+  "ffmpeg": {
+    "linux-64": {
+      "url": "https://github.com/jellyfin/jellyfin-ffmpeg/releases/download/v8.1.3-2/jellyfin-ffmpeg_8.1.3-2_portable_linux64-gpl.tar.xz",
+      "sha256": "1df84d04c4322902dba81c290508cdf3d89524d210b9fe03154bea6c4e3bfbb6"
+    },
+    "linux-aarch64": {
+      "url": "https://github.com/jellyfin/jellyfin-ffmpeg/releases/download/v8.1.3-2/jellyfin-ffmpeg_8.1.3-2_portable_linuxarm64-gpl.tar.xz",
+      "sha256": "6522585818059cc886363fb1dee86ac9b8579fec3b914337fb92974ef9eb9884"
+    },
+    "osx-64": {
+      "url": "https://github.com/jellyfin/jellyfin-ffmpeg/releases/download/v8.1.3-2/jellyfin-ffmpeg_8.1.3-2_portable_mac64-gpl.tar.xz",
+      "sha256": "d394180f1155f84857544a48a99869f5741ccc50c5a1f73d2797429a2b326448"
+    },
+    "osx-arm64": {
+      "url": "https://github.com/jellyfin/jellyfin-ffmpeg/releases/download/v8.1.3-2/jellyfin-ffmpeg_8.1.3-2_portable_macarm64-gpl.tar.xz",
+      "sha256": "d898cc819e7c4e9219d6410ddbdaada0838f14bec6ff89e283639915394cb43f"
+    }
+  }
+}
