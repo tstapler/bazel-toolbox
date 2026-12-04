@@ -1,4 +1,4 @@
-"""Exposes locked conda-forge environments as Bazel executables.
+"""Exposes locked conda-forge environments, some with a publisher's static binaries, as Bazel executables.
 
 Packages are only downloaded and unpacked; nothing from them runs while fetching.
 """
@@ -118,6 +118,11 @@ def _package_repo_impl(rctx):
             if rctx.path("prefix/info").exists:
                 rctx.rename("prefix/info", "packages/%d/info" % i)
 
+    # A publisher's archive of bare executables, run with the environment's fonts and certificates.
+    if rctx.attr.static:
+        url, sha256 = rctx.attr.static.split("#")
+        rctx.download_and_extract(url, output = "prefix/bin", sha256 = sha256)
+
     rctx.file("prefix/toolbox-fonts.conf", _FONTS_CONF)
     build = [
         'load("@rules_shell//shell:sh_binary.bzl", "sh_binary")',
@@ -151,6 +156,7 @@ _package_repo = repository_rule(
     implementation = _package_repo_impl,
     attrs = {
         "packages": attr.string_list(mandatory = True),
+        "static": attr.string(),
         "tools": attr.string(mandatory = True),
     },
 )
@@ -161,6 +167,14 @@ def _checked(package, platform):
         fail("conda.lock.json: %s has no valid sha256" % url)
     if not [d for d in (platform, "noarch") if url.startswith("https://conda.anaconda.org/conda-forge/%s/" % d)]:
         fail("conda.lock.json: %s is not a conda-forge %s package" % (url, platform))
+    return "%s#%s" % (url, sha256)
+
+def _checked_static(pin):
+    url, sha256 = pin["url"], pin["sha256"]
+    if len(sha256) != 64 or sha256.strip("0123456789abcdef"):
+        fail("static.lock.json: %s has no valid sha256" % url)
+    if not url.startswith("https://github.com/") or "/releases/download/" not in url:
+        fail("static.lock.json: %s is not a GitHub release asset" % url)
     return "%s#%s" % (url, sha256)
 
 def _hub_repo_impl(rctx):
@@ -197,6 +211,7 @@ _hub_repo = repository_rule(
 def _conda_impl(mctx):
     lock = json.decode(mctx.read(Label("//conda:conda.lock.json")))
     tools = json.decode(mctx.read(Label("//conda:tools.json")))
+    static = json.decode(mctx.read(Label("//conda:static.lock.json")))
     for environment, platforms in lock.items():
         mine = {n: t for n, t in tools.items() if t["environment"] == environment}
         for platform in _PLATFORMS:
@@ -205,6 +220,7 @@ def _conda_impl(mctx):
             _package_repo(
                 name = "conda_%s_%s" % (environment, platform),
                 packages = [_checked(p, platform) for p in platforms[platform]],
+                static = _checked_static(static[environment][platform]) if environment in static else "",
                 tools = json.encode(mine),
             )
     _hub_repo(name = "conda_tools", tools = {n: t["environment"] for n, t in tools.items()})

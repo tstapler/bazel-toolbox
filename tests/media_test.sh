@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SVG text -> PNG (both renderers) -> OCR, then WebP and H.264. Only packaged fonts may be used.
+# SVG text -> PNG (both renderers) -> OCR, then WebP, H.264 and VP9. Only packaged fonts may be used.
 set -euo pipefail
 here="$PWD"
 resvg="$here/$1" rsvg="$here/$2" cwebp="$here/$3" ffmpeg="$here/$4" ffprobe="$here/$5" tesseract="$here/$6"
@@ -24,3 +24,6 @@ done
 got="$("$ffprobe" -v error -show_entries stream=codec_name,width,height -of csv=p=0 out.mp4)"
 [[ "$got" == "h264,640,120" ]] || { echo "unexpected: $got"; exit 1; }
 test -s out.webp
+"$ffmpeg" -v error -loop 1 -i b.png -t 1 -c:v libvpx-vp9 -crf 28 -b:v 0 -deadline good -cpu-used 2 out.webm
+got="$("$ffprobe" -v error -show_entries stream=codec_name,width,height -of csv=p=0 out.webm)"
+[[ "$got" == "vp9,640,120" ]] || { echo "unexpected: $got"; exit 1; }
