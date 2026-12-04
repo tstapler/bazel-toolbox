@@ -45,3 +45,45 @@ jobs:
         run: bazel run //tools:pixi -- lock --check --manifest-path "$PWD/conda/pixi.toml"
       - run: bazel build //...
         working-directory: e2e/consumer
+
+  # What a consumer gets: a clean runner with only a checkout, shell steps and a Bazel version of
+  # its own. Nothing here warms the toolbox's outputs first.
+  setup-tools:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    env:
+      USE_BAZEL_VERSION: 8.0.0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: A caller's bazelrc that would break the build if it were read
+        shell: bash
+        run: echo 'common --not_a_real_flag' >> "$HOME/.bazelrc"
+      - uses: ./setup-tools
+        with:
+          tools: ffmpeg ffprobe jq rsvg-convert
+      - uses: ./setup-tools
+        with:
+          tools: tesseract tmux cwebp
+      - name: Both sets are first on PATH and work together
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          for tool in ffmpeg ffprobe jq rsvg-convert tesseract tmux cwebp; do
+            [ "$(command -v "$tool")" = "$RUNNER_TEMP/bazel-toolbox/bin/$tool" ]
+          done
+          printf '%s' '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="120"><rect width="640" height="120" fill="#fff"/><text x="20" y="80" font-family="sans-serif" font-size="56" fill="#000">HELLO TOOLBOX</text></svg>' > card.svg
+          rsvg-convert -o card.png card.svg
+          ffmpeg -v error -y -i card.png -c:v libwebp card.webp
+          cwebp -quiet card.png -o card2.webp
+          tesseract card.png card tsv >/dev/null
+          grep -q TOOLBOX card.tsv
+          ffprobe -v error -show_entries stream=width -of csv=p=0 card.png | grep -qx 640
+          echo '{"a":1}' | jq -e '.a == 1'
+          tmux -V
+          [ ! -e "$HOME/.cache/bazel-toolbox-repo/contents" ]
