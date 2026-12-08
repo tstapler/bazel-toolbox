@@ -61,10 +61,12 @@ sh_test(
         "'%s'" % " ".join(TOOLS),
         "'%s'" % " ".join(CONDA_TOOLS),
         "'%s'" % " ".join(CONDA_ENVIRONMENTS),
+        "$(rootpath //conda:overlay.lock.json)",
     ],
     data = [
         "//:multitool.lock.json",
         "//conda:conda.lock.json",
+        "//conda:overlay.lock.json",
         "//conda:tools.json",
         "//tools:jq",
     ],
@@ -137,4 +139,16 @@ sh_test(
     ],
     flaky = True,  # talks to github.com
     tags = ["requires-network"],
+)
+
+# conda-forge's x86 libvpx has no SIMD; ffmpeg must load ours instead.
+sh_test(
+    name = "simd_libvpx_test",
+    size = "small",
+    srcs = ["simd_libvpx_test.sh"],
+    data = ["//tools:ffmpeg"],
+    target_compatible_with = [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+    ],
 )

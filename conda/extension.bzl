@@ -118,6 +118,19 @@ def _package_repo_impl(rctx):
             if rctx.path("prefix/info").exists:
                 rctx.rename("prefix/info", "packages/%d/info" % i)
 
+    # Our own builds of single libraries, over the packaged files of the same name.
+    if rctx.attr.overlay:
+        url, sha256 = rctx.attr.overlay.split("#")
+        rctx.download_and_extract(url, output = "overlay", sha256 = sha256)
+        for lib in rctx.path("overlay/lib").readdir():
+            target = rctx.path("prefix/lib/" + lib.basename)
+            if not target.exists:
+                fail("%s has %s, which no package here provides" % (url, lib.basename))
+            rctx.delete(target)
+            rctx.rename(lib, target)
+        rctx.rename("overlay/licenses", "packages/overlay/info/licenses")
+        rctx.delete("overlay")
+
     rctx.file("prefix/toolbox-fonts.conf", _FONTS_CONF)
     build = [
         'load("@rules_shell//shell:sh_binary.bzl", "sh_binary")',
@@ -150,6 +163,7 @@ def _package_repo_impl(rctx):
 _package_repo = repository_rule(
     implementation = _package_repo_impl,
     attrs = {
+        "overlay": attr.string(),
         "packages": attr.string_list(mandatory = True),
         "tools": attr.string(mandatory = True),
     },
@@ -161,6 +175,20 @@ def _checked(package, platform):
         fail("conda.lock.json: %s has no valid sha256" % url)
     if not [d for d in (platform, "noarch") if url.startswith("https://conda.anaconda.org/conda-forge/%s/" % d)]:
         fail("conda.lock.json: %s is not a conda-forge %s package" % (url, platform))
+    return "%s#%s" % (url, sha256)
+
+def _checked_overlay(pin, packages):
+    url, sha256 = pin["url"], pin["sha256"]
+    if len(sha256) != 64 or sha256.strip("0123456789abcdef"):
+        fail("overlay.lock.json: %s has no valid sha256" % url)
+    if not url.startswith("https://github.com/tstapler/bazel-toolbox/releases/download/"):
+        fail("overlay.lock.json: %s is not a bazel-toolbox release asset" % url)
+
+    # The build matches one package; a newer one needs a new build (libvpx/build.sh).
+    if "/releases/download/%s-" % pin["replaces"].rsplit("-", 1)[0] not in url:
+        fail("overlay.lock.json: %s is not a build of the version in %s" % (url, pin["replaces"]))
+    if not [p for p in packages if p["url"].endswith("/" + pin["replaces"])]:
+        fail("overlay.lock.json: %s is built to replace %s, which is no longer locked" % (url, pin["replaces"]))
     return "%s#%s" % (url, sha256)
 
 def _hub_repo_impl(rctx):
@@ -197,12 +225,15 @@ _hub_repo = repository_rule(
 def _conda_impl(mctx):
     lock = json.decode(mctx.read(Label("//conda:conda.lock.json")))
     tools = json.decode(mctx.read(Label("//conda:tools.json")))
+    overlays = json.decode(mctx.read(Label("//conda:overlay.lock.json")))
     for environment, platforms in lock.items():
         mine = {n: t for n, t in tools.items() if t["environment"] == environment}
         for platform in _PLATFORMS:
             if platform not in platforms:
                 fail("conda environment %s has no lock for %s" % (environment, platform))
+            pin = overlays.get(environment, {}).get(platform)
             _package_repo(
+                overlay = _checked_overlay(pin, platforms[platform]) if pin else "",
                 name = "conda_%s_%s" % (environment, platform),
                 packages = [_checked(p, platform) for p in platforms[platform]],
                 tools = json.encode(mine),

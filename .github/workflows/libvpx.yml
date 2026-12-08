@@ -1,0 +1,49 @@
+# Builds our libvpx. Pushing a tag named like the archive (libvpx-<version>-<revision>) publishes it.
+name: libvpx
+on:
+  pull_request:
+    paths: [libvpx/**, .github/workflows/libvpx.yml]
+  push:
+    tags: ['libvpx-*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build in manylinux_2_28
+        run: >
+          docker run --rm -v "$PWD:/work" -w /work
+          quay.io/pypa/manylinux_2_28_x86_64@sha256:7b5703aadd717d6713068e4b088f2112377b303ca887904d560361a1d1e753ad
+          libvpx/build.sh dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: libvpx
+          path: dist/
+          if-no-files-found: error
+  release:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: libvpx
+          path: dist
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          name="$(cat dist/name)"
+          [[ "$TAG" == "${name%-linux-x86_64}" ]] || { echo "tag $TAG does not match $name"; exit 1; }
+          # Fails if the release exists: a published archive is never replaced.
+          gh release create "$TAG" "dist/$name.tar.gz" --repo "$GITHUB_REPOSITORY" --title "$TAG" --latest=false \
+            --notes "libvpx with SIMD for linux x86_64, built by libvpx/build.sh at $GITHUB_SHA. BSD licence and patent grant inside."
