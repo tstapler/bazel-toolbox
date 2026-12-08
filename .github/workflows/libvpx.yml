@@ -45,5 +45,5 @@ jobs:
           name="$(cat dist/name)"
           [[ "$TAG" == "${name%-linux-x86_64}" ]] || { echo "tag $TAG does not match $name"; exit 1; }
           # Fails if the release exists: a published archive is never replaced.
-          gh release create "$TAG" "dist/$name.tar.gz" --repo "$GITHUB_REPOSITORY" --title "$TAG" \
+          gh release create "$TAG" "dist/$name.tar.gz" --repo "$GITHUB_REPOSITORY" --title "$TAG" --latest=false \
             --notes "libvpx with SIMD for linux x86_64, built by libvpx/build.sh at $GITHUB_SHA. BSD licence and patent grant inside."

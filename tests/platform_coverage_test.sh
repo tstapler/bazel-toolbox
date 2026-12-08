@@ -27,6 +27,7 @@ problems+="$("$jq" -r --slurpfile lock "$3" '
   to_entries[] | .key as $env | .value | to_entries[] | .key as $p | .value as $pin
   | select((($pin.sha256 // "") | test("^[0-9a-f]{64}$") | not)
       or (($pin.url // "") | startswith("https://github.com/tstapler/bazel-toolbox/releases/download/") | not)
+      or (($pin.url // "") | contains("/releases/download/" + ($pin.replaces | sub("-[^-]*$"; "")) + "-") | not)
       or ([$lock[0][$env][$p][]? | select(.url | endswith("/" + $pin.replaces))] | length == 0))
   | "overlay \($env) \($p): bad pin or stale \($pin.replaces)"' "$8")"
 [[ -z "$problems" ]] || { echo "$problems"; exit 1; }

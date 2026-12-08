@@ -185,6 +185,8 @@ def _checked_overlay(pin, packages):
         fail("overlay.lock.json: %s is not a bazel-toolbox release asset" % url)
 
     # The build matches one package; a newer one needs a new build (libvpx/build.sh).
+    if "/releases/download/%s-" % pin["replaces"].rsplit("-", 1)[0] not in url:
+        fail("overlay.lock.json: %s is not a build of the version in %s" % (url, pin["replaces"]))
     if not [p for p in packages if p["url"].endswith("/" + pin["replaces"])]:
         fail("overlay.lock.json: %s is built to replace %s, which is no longer locked" % (url, pin["replaces"]))
     return "%s#%s" % (url, sha256)
