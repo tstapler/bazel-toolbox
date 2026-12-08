@@ -2,7 +2,7 @@
   "ffmpeg": {
     "linux-64": {
       "url": "https://github.com/tstapler/bazel-toolbox/releases/download/libvpx-1.17.0-1/libvpx-1.17.0-1-linux-x86_64.tar.gz",
-      "sha256": "TBD",
+      "sha256": "35f8447bf41b865e4a864d1ddc5531db4644dcd8a13d036b7ab7e82461587d62",
       "replaces": "libvpx-1.17.0-hd2095e1_0.conda"
     }
   }

@@ -202,16 +202,18 @@
   "moduleExtensions": {
     "//conda:extension.bzl%conda": {
       "general": {
-        "bzlTransitiveDigest": "blIybRqUBH1gf3Pk186v/oZw8SruVnevGfoCRyxjNTY=",
+        "bzlTransitiveDigest": "Rd2/xI68JPQCE7mYAz3qphmCAKbpjdZrLCs0YR6ZfI4=",
         "usagesDigest": "QtkCnR5DdXBaYUvaLVKI1zFcJwA1/G8pZMuAUpKZ3ck=",
         "recordedInputs": [
           "FILE:@@//conda/conda.lock.json 2447a0b28992b0ba18eb091987cdbd2b2b391be49ddeffd4ed594cc07afee85f",
-          "FILE:@@//conda/tools.json 0ef1f707ef490b5e5b9f02ba27c0e9fc2d3739e42ec5b9180eb339394a87b719"
+          "FILE:@@//conda/tools.json 0ef1f707ef490b5e5b9f02ba27c0e9fc2d3739e42ec5b9180eb339394a87b719",
+          "FILE:@@//conda/overlay.lock.json 392c19dd89d12d3bef4d2db7b9e12c31ab74ba48b83e06bda2c4453055db6d7f"
         ],
         "generatedRepoSpecs": {
           "conda_ffmpeg_linux-64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "https://github.com/tstapler/bazel-toolbox/releases/download/libvpx-1.17.0-1/libvpx-1.17.0-1-linux-x86_64.tar.gz#35f8447bf41b865e4a864d1ddc5531db4644dcd8a13d036b7ab7e82461587d62",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda#1dd3fffd892081df9726d7eb7e0dea6198962ba775bd88842135a4ddb4deb3c9",
                 "https://conda.anaconda.org/conda-forge/linux-64/alsa-lib-1.2.16.1-h7cc23a3_1.conda#a35bddac04be093769e81814465a537961c6ed0f8d3cc23d6dce6ecdfaf71821",
@@ -359,6 +361,7 @@
           "conda_ffmpeg_linux-aarch64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda#a2527b1d81792a0ccd2c05850960df119c2b6d8f5fdec97f2db7d25dc23b1068",
                 "https://conda.anaconda.org/conda-forge/linux-aarch64/alsa-lib-1.2.16.1-h5bc82ec_1.conda#ac5d76b14009cd6591f39dd4e07ea641a91bb3759889fed34f7750e7a7e9a929",
@@ -496,6 +499,7 @@
           "conda_ffmpeg_osx-64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda#8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1",
                 "https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2#58d7f40d2940dd0a8aa28651239adbf5613254df0f75789919c4e6762054403b",
@@ -578,6 +582,7 @@
           "conda_ffmpeg_osx-arm64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda#8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1",
                 "https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2#58d7f40d2940dd0a8aa28651239adbf5613254df0f75789919c4e6762054403b",
@@ -678,6 +683,7 @@
           "conda_librsvg_linux-64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda#1dd3fffd892081df9726d7eb7e0dea6198962ba775bd88842135a4ddb4deb3c9",
                 "https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda#1a0d382c515ebf55f8ee1f38c8b81bc95af5c2acc42ad53b66bc5df932032f96",
@@ -738,6 +744,7 @@
           "conda_librsvg_linux-aarch64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda#a2527b1d81792a0ccd2c05850960df119c2b6d8f5fdec97f2db7d25dc23b1068",
                 "https://conda.anaconda.org/conda-forge/linux-aarch64/bzip2-1.0.8-h4777abc_10.conda#24eacc8a20fd7c4616566178562bef7f9344eb4a8700cfc3180fa75a6ff9d39f",
@@ -798,6 +805,7 @@
           "conda_librsvg_osx-64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2#58d7f40d2940dd0a8aa28651239adbf5613254df0f75789919c4e6762054403b",
                 "https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2#c52a29fdac682c20d252facc50f01e7c2e7ceac52aa9817aaf0bb83f7559ec5c",
@@ -846,6 +854,7 @@
           "conda_librsvg_osx-arm64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2#58d7f40d2940dd0a8aa28651239adbf5613254df0f75789919c4e6762054403b",
                 "https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2#c52a29fdac682c20d252facc50f01e7c2e7ceac52aa9817aaf0bb83f7559ec5c",
@@ -894,6 +903,7 @@
           "conda_resvg_linux-64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda#1dd3fffd892081df9726d7eb7e0dea6198962ba775bd88842135a4ddb4deb3c9",
                 "https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_7.conda#e031634c3a928f9594eba868bc46ef5230d6571a364a0c63215b06c4563bfcea",
@@ -911,6 +921,7 @@
           "conda_resvg_linux-aarch64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda#a2527b1d81792a0ccd2c05850960df119c2b6d8f5fdec97f2db7d25dc23b1068",
                 "https://conda.anaconda.org/conda-forge/linux-aarch64/libgcc-16.2.0-h205dda4_7.conda#eae7a3449d5a3b5351c5427137c076cc3fc826645c7bfc42dc10772b783826f1",
@@ -928,6 +939,7 @@
           "conda_resvg_osx-64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2#58d7f40d2940dd0a8aa28651239adbf5613254df0f75789919c4e6762054403b",
                 "https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2#c52a29fdac682c20d252facc50f01e7c2e7ceac52aa9817aaf0bb83f7559ec5c",
@@ -942,6 +954,7 @@
           "conda_resvg_osx-arm64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2#58d7f40d2940dd0a8aa28651239adbf5613254df0f75789919c4e6762054403b",
                 "https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2#c52a29fdac682c20d252facc50f01e7c2e7ceac52aa9817aaf0bb83f7559ec5c",
@@ -956,6 +969,7 @@
           "conda_socat_linux-64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda#1dd3fffd892081df9726d7eb7e0dea6198962ba775bd88842135a4ddb4deb3c9",
                 "https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_7.conda#e031634c3a928f9594eba868bc46ef5230d6571a364a0c63215b06c4563bfcea",
@@ -972,6 +986,7 @@
           "conda_socat_linux-aarch64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda#a2527b1d81792a0ccd2c05850960df119c2b6d8f5fdec97f2db7d25dc23b1068",
                 "https://conda.anaconda.org/conda-forge/linux-aarch64/libgcc-16.2.0-h205dda4_7.conda#eae7a3449d5a3b5351c5427137c076cc3fc826645c7bfc42dc10772b783826f1",
@@ -988,6 +1003,7 @@
           "conda_socat_osx-64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda#8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1",
                 "https://conda.anaconda.org/conda-forge/osx-64/ncurses-6.6-hcc0dc9a_1.conda#12c1d676b9a0e8109b576672519312c5428308f3f3d7706f8717e2f536d5d9e7",
@@ -1001,6 +1017,7 @@
           "conda_socat_osx-arm64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda#8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1",
                 "https://conda.anaconda.org/conda-forge/osx-arm64/ncurses-6.6-he64c551_1.conda#7024a48c8c0d0114ed4ab53c76bf9275d50e91ba7cea367a9aead638d3c29c68",
@@ -1014,6 +1031,7 @@
           "conda_tesseract_linux-64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda#1dd3fffd892081df9726d7eb7e0dea6198962ba775bd88842135a4ddb4deb3c9",
                 "https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda#1a0d382c515ebf55f8ee1f38c8b81bc95af5c2acc42ad53b66bc5df932032f96",
@@ -1059,6 +1077,7 @@
           "conda_tesseract_linux-aarch64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda#a2527b1d81792a0ccd2c05850960df119c2b6d8f5fdec97f2db7d25dc23b1068",
                 "https://conda.anaconda.org/conda-forge/linux-aarch64/bzip2-1.0.8-h4777abc_10.conda#24eacc8a20fd7c4616566178562bef7f9344eb4a8700cfc3180fa75a6ff9d39f",
@@ -1104,6 +1123,7 @@
           "conda_tesseract_osx-64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda#8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1",
                 "https://conda.anaconda.org/conda-forge/osx-64/bzip2-1.0.8-h374f1ed_10.conda#4ed83961876dc8844a6f0df49c07b408efbaea275ffb0b37133e24c006990b3a",
@@ -1146,6 +1166,7 @@
           "conda_tesseract_osx-arm64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda#8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1",
                 "https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda#8ec22f0ba25cbfc2e64d70cf29459eccd7ffdf6436f6a6ff15bbfef799f7d4f6",
@@ -1188,6 +1209,7 @@
           "conda_tmux_linux-64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda#1dd3fffd892081df9726d7eb7e0dea6198962ba775bd88842135a4ddb4deb3c9",
                 "https://conda.anaconda.org/conda-forge/linux-64/libevent-2.1.13-h5348a74_0.conda#57ed3320311043c9bc829825fa6e30db3e17307acdd8f5b7bbc917bb36247bf4",
@@ -1204,6 +1226,7 @@
           "conda_tmux_linux-aarch64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda#a2527b1d81792a0ccd2c05850960df119c2b6d8f5fdec97f2db7d25dc23b1068",
                 "https://conda.anaconda.org/conda-forge/linux-aarch64/libevent-2.1.13-h5c01fa6_0.conda#07f8561c8fbe2b3b349080aa90ee306d9bad0e148d4fbd0a0ffc680b02e7a989",
@@ -1220,6 +1243,7 @@
           "conda_tmux_osx-64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda#8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1",
                 "https://conda.anaconda.org/conda-forge/osx-64/libcxx-23.1.7-h88b51c2_0.conda#6c6399d61bc61263ef82a345d2672e3a03745d94d2d5dea3e3a1df2e3baae772",
@@ -1236,6 +1260,7 @@
           "conda_tmux_osx-arm64": {
             "repoRuleId": "@@//conda:extension.bzl%_package_repo",
             "attributes": {
+              "overlay": "",
               "packages": [
                 "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda#8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1",
                 "https://conda.anaconda.org/conda-forge/osx-arm64/libcxx-23.1.7-hc645fd0_0.conda#16f8f5fff8f2c67b46309dff79388bcb0967790dca51204cf4e862bad80e0964",
