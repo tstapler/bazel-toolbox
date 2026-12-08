@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Every exposed tool must be pinned, by sha256, for linux and macOS on both x86_64 and arm64.
-# Usage: platform_coverage_test.sh jq multitool.lock.json conda.lock.json tools.json "<tools>" "<conda tools>" "<conda environments>"
+# Usage: platform_coverage_test.sh jq multitool.lock.json conda.lock.json tools.json "<tools>" "<conda tools>" "<conda environments>" overlay.lock.json
 set -euo pipefail
 jq="$1"
 problems="$("$jq" -r --arg names "$5" '
@@ -22,4 +22,11 @@ problems+="$("$jq" -r --arg names "$6" --slurpfile tools "$4" '
     end' "$3")"
 problems+="$("$jq" -r --arg listed "$7" '
   (keys - ($listed | split(" ")))[] | "conda environment \(.): missing from CONDA_ENVIRONMENTS"' "$3")"
+# An overlay must name a locked environment and platform, and the package it was built to replace.
+problems+="$("$jq" -r --slurpfile lock "$3" '
+  to_entries[] | .key as $env | .value | to_entries[] | .key as $p | .value as $pin
+  | select((($pin.sha256 // "") | test("^[0-9a-f]{64}$") | not)
+      or (($pin.url // "") | startswith("https://github.com/tstapler/bazel-toolbox/releases/download/") | not)
+      or ([$lock[0][$env][$p][]? | select(.url | endswith("/" + $pin.replaces))] | length == 0))
+  | "overlay \($env) \($p): bad pin or stale \($pin.replaces)"' "$8")"
 [[ -z "$problems" ]] || { echo "$problems"; exit 1; }

@@ -35,8 +35,10 @@ CI runs the tools on all four.
 
 Nothing is compiled. Systems older than glibc 2.28 or macOS 13 are not covered by the conda-forge set.
 
-Known limit: conda-forge's x86 `libvpx` has no SIMD, so VP8/VP9 encoding with this `ffmpeg` is about
-four times slower than a distribution's. H.264 and the other tools were not measured.
+conda-forge's linux x86_64 `libvpx` has no SIMD, which made VP9 encoding about four times slower, so
+that one library is ours: [`libvpx/build.sh`](libvpx/build.sh), published as a release and pinned in
+[`conda/overlay.lock.json`](conda/overlay.lock.json). When the conda lock moves to another `libvpx`,
+the build fails until you update the script, push a tag `libvpx-<version>-<revision>` and repin.
 
 The conda-forge tools use their packaged fonts, CA certificates and data files, not the host's.
 Set `TOOLBOX_<VAR>` (for example `TOOLBOX_SSL_CERT_FILE`) to point one elsewhere. `tesseract`

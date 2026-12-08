@@ -1,6 +1,7 @@
 exports_files([
     "conda.lock.json",
     "lock.jq",
+    "overlay.lock.json",
     "pixi.lock",
     "tools.json",
 ])
