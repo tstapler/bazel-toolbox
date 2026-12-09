@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: tstapler/gha-actions/setup-bazel@6676d174fa2416de1317846dea21d4b024ca81b6 # main
+      - uses: tstapler/gha-actions/setup-bazel@81d97c8c6a909a3e12f64d0043644cb76c3cfb84 # v0.2.0
         if: matrix.runner != 'macos-15-intel'
         with:
           cache-key: ${{ matrix.runner }}
